@@ -3725,7 +3725,9 @@ function initViewOnlyMode() {
 
   const banner = document.createElement('div');
   banner.className = 'vo-banner';
-  banner.textContent = '👁 View-only — nothing here can be edited or saved';
+  // "../" is the private site (this page lives in /public/). It shows its own token prompt, so no
+  // token or login code is needed in this file.
+  banner.innerHTML = '👁 View-only — nothing here can be edited or saved &nbsp;|&nbsp; <a href="../" data-vosafe="true" style="color:inherit;text-decoration:underline;">Admin</a>';
   document.body.insertBefore(banner, document.body.firstChild);
 
   voApplyLock(document);
@@ -4913,10 +4915,22 @@ function getPlayerCurrentOrg(p) {
   (p.reports || []).forEach(r => {
     if (r.org) candidates.push({ date: r.date || r.updatedAt || '', org: r.org });
   });
+  // A team set by hand on the player (Edit Player) counts as of the moment it was set
+  if (p.orgChangedAt && p.org) candidates.push({ date: p.orgChangedAt, org: p.org });
   if (!candidates.length) return p.org || '';
   candidates.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return candidates[0].org;
 }
+
+// Small "team at the time" label for report and follow cards. Gold when the player has
+// since moved, so you can see at a glance what you thought of them under another club.
+function orgAtTimeChip(org, p) {
+  if (!org) return '';
+  const now = getPlayerCurrentOrg(p);
+  const moved = !!now && org !== now;
+  return `<span title="${moved ? 'Org at the time (now with ' + esc(now) + ')' : 'Org at the time'}" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.5px;color:${moved ? '#e6b432' : 'var(--text3)'};">${esc(org)}</span>`;
+}
+
 
 // ── FREE AGENCY TAG ──────────────────────────────────────────────────────────
 const FA_TYPES = [['mlfa','ML Free Agent'], ['milbfa','Minor League FA'], ['rule5','Rule 5'], ['nontender','Non-Tender']];
@@ -5991,7 +6005,7 @@ function renderDetail() {
               ${isDraft ? `<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;background:rgba(230,180,50,.15);color:#e6b432;border:1px solid rgba(230,180,50,.4);padding:2px 7px;border-radius:3px;">DRAFT</span>` : ''}
               ${ofp ? `<span class="report-card-ofp-badge">${ofp}</span>` : ''}
               <div>
-                <div class="report-card-date">${fmtDate(r.date)}${r.reportLevel ? ` · <span style="color:var(--accent)">${esc(r.reportLevel)}</span>` : ''}</div>
+                <div class="report-card-date">${fmtDate(r.date)}${r.reportLevel ? ` · <span style="color:var(--accent)">${esc(r.reportLevel)}</span>` : ''}${r.org ? ' &middot; ' + orgAtTimeChip(r.org, p) : ''}</div>
                 ${r.location ? `<div class="report-card-loc">📍 ${esc(r.location)}</div>` : ''}
                 ${r.writtenAsProspect ? `<div style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:#e6b432;margin-top:1px;">PROSPECT</div>` : ''}
               </div>
@@ -10250,6 +10264,7 @@ renderDetail = function() {
         </div>
       </div>
       <div class="follow-card-body">
+        ${f.org ? `<div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);">Org</span>${orgAtTimeChip(f.org, p)}</div>` : ''}
         ${(f.followLevel || f.futureGrade) ? `
           <div style="display:flex;gap:10px;margin-bottom:10px;">
             ${f.followLevel ? `<div style="display:flex;flex-direction:column;align-items:center;background:var(--fainter);border:1px solid var(--border);border-radius:6px;padding:6px 14px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:2px;">Level</span><span style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--ink);line-height:1;">${esc(f.followLevel)}</span></div>` : ''}
@@ -10844,6 +10859,7 @@ function exportReportPDF(playerId, reportId) {
     <div class="report-date">${dateStr}</div>
     ${r.location ? `<div class="report-meta">${esc(r.location)}</div>` : ''}
     ${r.reportLevel ? `<div class="report-meta" style="color:#5ba4cf;">${esc(r.reportLevel)}</div>` : ''}
+    ${r.org ? `<div class="report-meta">${esc(r.org)}</div>` : ''}
   </div>
 </div>
 
