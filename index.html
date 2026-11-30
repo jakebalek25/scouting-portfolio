@@ -1968,7 +1968,7 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
             <option>Seattle Mariners</option><option>St. Louis Cardinals</option>
             <option>Tampa Bay Rays</option><option>Texas Rangers</option>
             <option>Toronto Blue Jays</option><option>Washington Nationals</option>
-            <option>Independent</option><option>International</option>
+            <option>Free Agent</option><option>Independent</option><option>International</option>
             <option>College</option><option>High School</option>
           </select>
         </div>
@@ -2085,7 +2085,7 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
         <option>Seattle Mariners</option><option>St. Louis Cardinals</option>
         <option>Tampa Bay Rays</option><option>Texas Rangers</option>
         <option>Toronto Blue Jays</option><option>Washington Nationals</option>
-        <option>Independent</option><option>International</option>
+        <option>Free Agent</option><option>Independent</option><option>International</option>
         <option>College</option><option>High School</option>
       </select>
     </div>
@@ -3209,7 +3209,7 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
             <option>Seattle Mariners</option><option>St. Louis Cardinals</option>
             <option>Tampa Bay Rays</option><option>Texas Rangers</option>
             <option>Toronto Blue Jays</option><option>Washington Nationals</option>
-            <option>Independent</option><option>International</option>
+            <option>Free Agent</option><option>Independent</option><option>International</option>
           </select>
         </div>
         <div class="form-field">
@@ -5218,7 +5218,7 @@ function getPlayerCurrentOrg(p) {
     if (r.org) candidates.push({ date: r.date || r.updatedAt || '', org: r.org });
   });
   // A team set by hand on the player (Edit Player) counts as of the moment it was set
-  if (p.orgChangedAt && p.org) candidates.push({ date: p.orgChangedAt, org: p.org });
+  if (p.orgChangedAt) candidates.push({ date: p.orgChangedAt, org: p.org || '' });
   if (!candidates.length) return p.org || '';
   candidates.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return candidates[0].org;
@@ -5236,7 +5236,7 @@ function orgAtTimeChip(org, p) {
 // Org dropdown options for the report / follow forms: every MLB org, plus any other org
 // already in your data, plus whatever is currently selected so it is never dropped.
 function orgOptionsHtml(selected) {
-  const base = new Set(MLB_ORGS), extras = new Set();
+  const base = new Set(MLB_ORGS), extras = new Set(['Free Agent']);
   (state.players || []).forEach(pl => {
     [pl.org, ...(pl.follows || []).map(f => f.org), ...(pl.reports || []).map(r => r.org)]
       .forEach(o => { if (o && !base.has(o)) extras.add(o); });
