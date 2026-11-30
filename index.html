@@ -23,7 +23,7 @@
   --blue:    #4a7fa5;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   background: var(--bg);
@@ -952,11 +952,13 @@ input.vo-locked,textarea.vo-locked{cursor:default;}
 
 /* MASTHEAD */
 .masthead{background:var(--surface);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;backdrop-filter:blur(16px);}
-.masthead-brand{display:flex;flex-direction:column;gap:1px;}
+.masthead-brand{display:flex;flex-direction:column;gap:1px;flex-shrink:0;}
 .masthead-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);}
-.masthead-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;color:var(--text);line-height:1;}
-.masthead-right{display:flex;align-items:center;gap:12px;}
-.masthead-count{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;}
+.masthead-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;color:var(--text);line-height:1;white-space:nowrap;}
+.masthead-right{display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;flex-shrink:1;min-width:0;}
+.masthead-right::-webkit-scrollbar{display:none;}
+.masthead-right>*{flex-shrink:0;}
+.masthead-count{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;white-space:nowrap;}
 
 /* LAYOUT */
 .layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 116px);}
@@ -1314,7 +1316,13 @@ input.vo-locked,textarea.vo-locked{cursor:default;}
   .player-hero::before{display:none;}
   .content-area{padding:20px;}
   .stat-strip{grid-template-columns:repeat(3,1fr);}
-  .masthead{padding:0 16px;}
+  .masthead{padding:0 12px;gap:10px;}
+  .masthead-title{font-size:18px;letter-spacing:2px;}
+  .masthead-right{gap:8px;}
+  .masthead-right .btn{padding:6px 10px;font-size:9px;}
+  .masthead-count{display:none;}
+  .app-tabs-bar{padding:0 12px;}
+  .app-tab{padding:8px 11px;font-size:9px;}
   .form-row{flex-direction:column;}
   .hero-name{font-size:42px;}
 }
@@ -1324,8 +1332,9 @@ input.vo-locked,textarea.vo-locked{cursor:default;}
 
 
 /* ═══ APP TABS NAV ═══════════════════════ */
-.app-tabs-bar{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:52px;position:sticky;top:64px;z-index:150;}
-.app-tabs{display:flex;gap:2px;}
+.app-tabs-bar{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:52px;position:sticky;top:64px;z-index:150;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}
+.app-tabs-bar::-webkit-scrollbar{display:none;}
+.app-tabs{display:flex;gap:2px;flex-shrink:0;}
 .app-tab{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);background:none;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;transition:all .15s;position:relative;}
 .app-tab:hover{color:var(--text2);background:var(--card);}
 .app-tab.active{color:var(--accent);}
@@ -1673,6 +1682,15 @@ input.vo-locked,textarea.vo-locked{cursor:default;}
 .am-class .am-class-count { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; color:var(--text3); }
 .am-class-body { padding:0 18px 10px; border-top:1px solid var(--border); }
 .am-class-empty { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text3); padding:18px 2px 10px; line-height:1.6; }
+.rank-row-want { background:rgba(230,180,50,.07); box-shadow:inset 3px 0 0 #e6b432; }
+.want-cb { width:20px; height:20px; accent-color:#e6b432; cursor:pointer; vertical-align:middle; }
+.ry-rank-input { width:56px; text-align:center; background:var(--card); border:1px solid var(--border); border-radius:6px; color:var(--text); font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:1px; padding:3px 4px; outline:none; }
+.ry-rank-input:focus { border-color:var(--accent); }
+.ry-eta { font-family:'IBM Plex Mono',monospace; font-size:10px; background:var(--card); border:1px solid var(--border); border-radius:5px; color:var(--text); padding:4px 6px; outline:none; cursor:pointer; }
+.ry-eta-mlb { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#47c88a; letter-spacing:1px; }
+.ry-scroll { overflow-x:auto; }
+.ry-table { min-width:780px; }
+.ry-hint { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.5px; color:var(--text3); margin:10px 0 14px; line-height:1.6; }
 .rk-fa-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:100%; padding-top:12px; margin-top:2px; border-top:1px solid var(--border); }
 @media (max-width:800px) {
   .rk-section-row { gap:8px; }
@@ -1769,6 +1787,8 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
 .rank-tier-line { flex:1;height:1px;background:var(--border); }
 .rank-tier-count { font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim); }
 
+
+
 .rankings-empty {
   text-align:center;padding:80px 0;
 }
@@ -1863,6 +1883,15 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
     <div class="masthead-title">Jake Scouting Portfolio</div>
   </div>
   <div class="masthead-right" style="display:flex;align-items:center;gap:10px;">
+    <button class="btn btn-ghost btn-sm" id="globalPushBtn" onclick="globalPushToCloud()" style="font-size:10px;">↑ Push</button>
+    <button class="btn btn-ghost btn-sm" id="globalPullBtn" onclick="globalPullFromCloud()" style="font-size:10px;">↓ Pull</button>
+    <button class="btn btn-ghost btn-sm" onclick="exportStateJSON()" style="font-size:10px;color:#47c88a;border-color:rgba(71,200,138,.3);" title="Download all scouting data as a JSON backup">⬇ Export Backup</button>
+    <input type="file" id="restoreBackupInput" accept="application/json" style="display:none;" onchange="importStateJSON(this)">
+    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('restoreBackupInput').click()" style="font-size:10px;" title="Restore all scouting data from a JSON backup">⬆ Restore Backup</button>
+    <div style="position:relative;">
+      <button class="btn btn-ghost btn-sm" onclick="toggleViewOnlyLinkDropdown(this)" style="font-size:10px;color:#8b7fd6;border-color:rgba(139,127,214,.35);" title="Copy the public site link — safe to send to anyone, no admin access exists in that file">🔗 Public Site Link</button>
+      <div class="vo-dropdown" id="voLinkDropdown" style="display:none;"></div>
+    </div>
     <span class="masthead-count" id="playerCountBadge">0 Players</span>
   </div>
 </header>
@@ -1873,6 +1902,7 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
     <button class="app-tab active" id="tab-reports"    onclick="switchTab('reports')">Pro</button>
     <button class="app-tab"        id="tab-amateur"   onclick="switchTab('amateur')">Amateur</button>
     <button class="app-tab"        id="tab-rankings"  onclick="switchTab('rankings')">Rankings</button>
+    <button class="app-tab"        id="tab-royals" onclick="switchTab('royals')">Royals</button>
     <button class="app-tab"        id="tab-gradescale" onclick="switchTab('gradescale')">Grade Scale</button>
     <button class="app-tab"        id="tab-scorecard" onclick="switchTab('scorecard')">Scorecard</button>
     <button class="app-tab" id="tab-add" onclick="switchTab('add')" style="display:none;"></button>
@@ -2261,7 +2291,7 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
     <select id="rk_filter_org" data-vosafe="true" onchange="renderRankings()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
       <option value="">All Orgs</option>
     </select>
-    
+
 
     <div class="rankings-filter-sep"></div>
     <span id="rk_result_count" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--text3);margin-left:auto;flex-shrink:0;"></span>
@@ -2284,11 +2314,17 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
       </select>
       <select id="rk_filter_fa_grade" data-vosafe="true" onchange="renderRankings()" title="Cut the list by grade" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
         <option value="">Any Grade</option>
+        <option value="none">Not Yet Graded</option>
         <option value="40">40+</option>
         <option value="45">45+</option>
         <option value="50">50+</option>
         <option value="55">55+</option>
         <option value="60">60+</option>
+      </select>
+      <select id="rk_filter_fa_want" data-vosafe="true" onchange="renderRankings()" title="Players you have marked as Want" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
+        <option value="">Everyone</option>
+        <option value="yes">Want only</option>
+        <option value="no">Not marked</option>
       </select>
       <select id="rk_avail_sort" data-vosafe="true" onchange="renderRankings()" title="How to order the Available list" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
         <option value="rank">Sort: My Ranking</option>
@@ -2296,6 +2332,7 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
         <option value="situation">Sort: Situation</option>
         <option value="org">Sort: Org</option>
       </select>
+      <button class="rankings-sort-btn" onclick="addAvailablePlayer()" title="Add a new player already tagged with the class / situation selected above">＋ Add Player</button>
     </div>
   </div>
 
@@ -2363,6 +2400,39 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
     <div id="toolExamplesList"></div>
     <div class="articles-empty" id="toolExamplesEmpty" style="display:none;">No examples yet — click Edit above, then "+ Add Example".</div>
   </div>
+</div>
+</div>
+
+<!-- TAB: ROYALS -->
+<div class="tab-page" id="tabpage-royals">
+<div class="reports-page">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div class="rankings-page-hed">Royals Org</div>
+      <div class="rankings-page-sub" id="royalsSub">Your rankings of every player in the organization</div>
+    </div>
+  </div>
+
+  <div class="rk-section-row">
+    <button id="ry_view_overall" class="rk-section-btn active" onclick="setRoyalsView('overall')" title="Everyone not at MLB, in your own order">Prospects</button>
+    <button id="ry_view_level" class="rk-section-btn" onclick="setRoyalsView('level')" title="Ranked within each level">By Level</button>
+    <button id="ry_view_eta" class="rk-section-btn" onclick="setRoyalsView('eta')" title="Grouped by expected MLB year">By ETA</button>
+    <button id="ry_view_mlb" class="rk-section-btn" onclick="setRoyalsView('mlb')" title="Players at the MLB level, in your own order">MLB</button>
+  </div>
+
+  <div class="rankings-controls">
+    <input id="ry_search" type="text" placeholder="Search players…" oninput="renderRoyals()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;cursor:text;min-width:170px;">
+    <select id="ry_pos" onchange="renderRoyals()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;"><option value="">All Positions</option></select>
+    <select id="ry_level" onchange="renderRoyals()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
+      <option value="">All Levels</option>
+      <option>MLB</option><option>AAA</option><option>AA</option><option>A+</option><option>A</option><option>Low A</option><option>Rookie</option><option>DSL</option><option>Int'l</option>
+    </select>
+    <button id="ry_auto" class="rankings-sort-btn" onclick="autoRankRoyals()" title="Re-rank this view by grade, then grade level">↺ Auto-rank by grade</button>
+    <span id="ry_count" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--text3);margin-left:auto;flex-shrink:0;"></span>
+  </div>
+  <div class="ry-hint" id="ry_hint"></div>
+
+  <div class="ry-scroll"><div id="royalsFeed"></div></div>
 </div>
 </div>
 
@@ -3143,6 +3213,25 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
         </div>
       </div>
 
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Draft Class <span style="color:var(--text4);">(amateurs)</span></label>
+          <select class="form-select" id="f_draftClass"><option value="">—</option></select>
+        </div>
+      </div>
+
+      <div class="form-section-hed">Free Agency Tag</div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Class Year</label>
+          <select class="form-select" id="f_faYear"><option value="">—</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Situation</label>
+          <select class="form-select" id="f_faType"><option value="">—</option></select>
+        </div>
+      </div>
+
       <div class="form-section-hed">Physical</div>
       <div class="form-row">
         <div class="form-field">
@@ -3293,6 +3382,10 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
             <option>High School</option>
             <option>Other</option>
           </select>
+        </div>
+        <div class="form-field" style="max-width:240px;">
+          <label class="form-label">Org at Time of Report</label>
+          <select class="form-select" id="r_org"><option value="">— Select —</option></select>
         </div>
       </div>
       <div class="form-section-hed">Player Type</div>
@@ -3659,10 +3752,11 @@ setTimeout(() => {
 const SUPABASE_URL = 'https://mveugogdlrilubuyppjr.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12ZXVnb2dkbHJpbHVidXlwcGpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MTE3NTksImV4cCI6MjA4OTA4Nzc1OX0.rQ1oT0NBLNr3AcA6Uus0eUsRUAHinrNvQptC_QWuB-o';
 
-// ── PUBLIC BUILD — PERMANENTLY LOCKED ─────────────────────────────────────────
-// This is the public deployment. There is no admin token, no unlock path, no way
-// to enter edit mode in this file at all — VIEW_ONLY_MODE is a hardcoded constant,
-// not a variable that anything can flip. The editing site is a separate file/deploy.
+// ── VIEW-ONLY MODE ────────────────────────────────────────────────────────────
+// The app is LOCKED by default. Full edit access only happens with the correct
+// ?admin=TOKEN in the URL — that's the one link Jake keeps for himself. Every other
+// visit (bare URL, an old ?view=public link, a link with the wrong/no token) locks
+// down automatically.
 //
 // Two layers of defense:
 //  1. A generic DOM lock (below) disables every button/input/select/textarea on
@@ -3671,10 +3765,16 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 //  2. Guards on the actual persistence funnel functions (persistLocalState,
 //     pushToSupabase, syncArticlesToSupabase, syncGradeScaleToSupabase,
 //     saveDraftGame, etc.) so nothing can write even if some control slips past
-//     the DOM lock. Since VIEW_ONLY_MODE can never become false in this file,
-//     these guards are permanent, not conditional.
+//     the DOM lock.
+// This is a UI-level safeguard, not a hardened security boundary — the admin
+// token lives in this file's source and the anon key still has to be present for
+// the page to read data at all. It stops someone from casually editing the URL
+// to get into edit mode; it doesn't stop a determined person with dev tools.
+// Real per-account auth (Supabase Auth + RLS policies requiring a logged-in
+// session) is the eventual fix for that — parked for now, revisit later.
 
-const ALL_VIEW_ONLY_TAB_IDS = ['tab-reports', 'tab-amateur', 'tab-rankings', 'tab-gradescale', 'tab-scorecard', 'tab-checklist', 'tab-about'];
+const ADMIN_TOKEN = 'jake14balek27';
+const ALL_VIEW_ONLY_TAB_IDS = ['tab-reports', 'tab-amateur', 'tab-rankings', 'tab-royals', 'tab-gradescale', 'tab-scorecard', 'tab-checklist', 'tab-about'];
 
 // Tabs on standby: hidden from the nav and unreachable, but every bit of their code
 // and data is still here. To bring one back, delete it from this list.
@@ -3685,7 +3785,7 @@ function applyStandbyTabs() {
 const DEFAULT_VIEW_ONLY_VISIBLE = ['reports', 'rankings', 'gradescale', 'about'];
 const VIEW_ONLY_LAST_CHOICE_KEY = 'jake_vo_last_tabs';
 
-const VIEW_ONLY_MODE = true;
+let VIEW_ONLY_MODE = false;
 
 function voApplyLock(root) {
   if (!VIEW_ONLY_MODE) return;
@@ -3717,15 +3817,32 @@ function voApplyLock(root) {
 }
 
 function initViewOnlyMode() {
+  const params = new URLSearchParams(location.search);
+  const isAdmin = params.get('admin') === ADMIN_TOKEN;
+
+  VIEW_ONLY_MODE = !isAdmin;
+  if (!VIEW_ONLY_MODE) return; // correct admin token present — full edit access, nothing else to do
+
   document.body.classList.add('view-only-mode');
 
-  // Tab visibility is applied later, once state.publicHiddenTabs loads from
-  // Supabase (see applyPublicTabVisibility) — Jake controls this live from the
-  // private site, no redeploy needed. Everything stays visible until then.
+  // Which tabs this specific link is allowed to show — encoded in the URL itself,
+  // since there's no login/account to store per-recipient permissions against.
+  const tabsParam = params.get('tabs');
+  const allowedTabs = tabsParam
+    ? tabsParam.split(',').map(s => s.trim()).filter(Boolean)
+    : DEFAULT_VIEW_ONLY_VISIBLE.slice(); // bare URL, or an old link with no tabs param
+
+  ALL_VIEW_ONLY_TAB_IDS.forEach(id => {
+    const suffix = id.replace('tab-', '');
+    if (!allowedTabs.includes(suffix)) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+  });
 
   const banner = document.createElement('div');
   banner.className = 'vo-banner';
-  banner.textContent = '👁 View-only — nothing here can be edited or saved';
+  banner.innerHTML = `👁 View-only preview — nothing here can be edited or saved &nbsp;·&nbsp; <button data-vosafe="true" onclick="voAttemptAdminLogin()" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;">Admin login</button>`;
   document.body.insertBefore(banner, document.body.firstChild);
 
   voApplyLock(document);
@@ -3738,46 +3855,62 @@ function initViewOnlyMode() {
     });
   });
   observer.observe(document.body, { childList: true, subtree: true });
+
+  // If the tab that's active by default (Pro) got excluded from this link,
+  // land the viewer on the first tab that's actually allowed instead of a blank page.
+  setTimeout(() => {
+    const activeBtn = document.querySelector('.app-tab.active');
+    const activeSuffix = activeBtn && activeBtn.id ? activeBtn.id.replace('tab-', '') : null;
+    if (allowedTabs.length && (!activeSuffix || !allowedTabs.includes(activeSuffix))) {
+      switchTab(allowedTabs[0]);
+    }
+  }, 0);
 }
 
-// Called once state has loaded from Supabase — reads state.publicHiddenTabs
-// (an array of tab suffixes Jake has toggled off) and hides those specific tabs.
-// Missing/empty array = everything visible, matching the "opt-out" model: tabs
-// are shown by default, Jake unchecks the ones he doesn't want public right now.
-function applyPublicTabVisibility() {
-  // Standby tabs stay hidden no matter what the private site's visibility toggles say
-  const hidden = [...(Array.isArray(state.publicHiddenTabs) ? state.publicHiddenTabs : []), ...STANDBY_TABS];
-  ALL_VIEW_ONLY_TAB_IDS.forEach(id => {
-    const suffix = id.replace('tab-', '');
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.style.display = hidden.includes(suffix) ? 'none' : '';
-  });
-
-  // If the tab currently showing just got hidden, land on the first visible one
-  // instead of showing a blank page.
-  const visibleSuffixes = ALL_VIEW_ONLY_TAB_IDS
-    .map(id => id.replace('tab-', ''))
-    .filter(suffix => !hidden.includes(suffix));
-  const activeBtn = document.querySelector('.app-tab.active');
-  const activeSuffix = activeBtn && activeBtn.id ? activeBtn.id.replace('tab-', '') : null;
-  if (visibleSuffixes.length && (!activeSuffix || hidden.includes(activeSuffix))) {
-    switchTab(visibleSuffixes.includes('reports') ? 'reports' : visibleSuffixes[0]);
+function voAttemptAdminLogin() {
+  const entered = prompt('Enter admin token:');
+  if (!entered) return;
+  if (entered.trim() === ADMIN_TOKEN) {
+    location.href = location.pathname + '?admin=' + encodeURIComponent(ADMIN_TOKEN);
+  } else {
+    alert('Incorrect token.');
   }
 }
 
-function voGetLastChoice() {
-  try {
-    const raw = localStorage.getItem(VIEW_ONLY_LAST_CHOICE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length) return parsed;
-    }
-  } catch(e) {}
-  return DEFAULT_VIEW_ONLY_VISIBLE.slice();
+// The public site lives in a /public/ subfolder of this same repo (per the deploy
+// setup) — adjust the path below if that ever changes.
+function getPublicSiteUrl() {
+  let base = location.origin + location.pathname;
+  base = base.replace(/index\.html(\?.*)?$/, '');
+  if (!base.endsWith('/')) base += '/';
+  return base + 'public/';
 }
 
-function toggleViewOnlyLinkDropdown() {
+// Which tabs are hidden from the public site — stored in shared state.publicHiddenTabs
+// (synced through Supabase, same as everything else) so the public site picks up
+// changes live with no redeploy. Default (empty/missing array) = everything visible;
+// checking a box here means "hide this one," not "show this one."
+const PUBLIC_TAB_OPTIONS = [
+  ['reports', 'Pro'], ['amateur', 'Amateur'], ['rankings', 'Rankings'],
+  ['gradescale', 'Grade Scale'], ['scorecard', 'Scorecard'],
+  ['checklist', 'To-Do'], ['about', 'Projects'],
+];
+
+function getPublicHiddenTabs() {
+  return Array.isArray(state.publicHiddenTabs) ? state.publicHiddenTabs : [];
+}
+
+function togglePublicTabVisibility(suffix) {
+  const hidden = getPublicHiddenTabs();
+  const idx = hidden.indexOf(suffix);
+  if (idx === -1) hidden.push(suffix); else hidden.splice(idx, 1);
+  state.publicHiddenTabs = hidden;
+  state.publicHiddenTabsAt = new Date().toISOString();
+  saveState();
+  renderViewOnlyLinkDropdown();
+}
+
+function toggleViewOnlyLinkDropdown(btn) {
   const panel = document.getElementById('voLinkDropdown');
   if (!panel) return;
   if (panel.style.display === 'block') {
@@ -3785,12 +3918,26 @@ function toggleViewOnlyLinkDropdown() {
     return;
   }
   renderViewOnlyLinkDropdown();
+
+  // Move to <body> and position with fixed coordinates — the masthead's button
+  // row needs overflow-y:hidden for mobile horizontal scrolling, which silently
+  // clips anything popping out below it, including this dropdown. Detaching it
+  // from that container avoids the clipping entirely, regardless of screen size.
+  if (btn) {
+    if (panel.parentElement !== document.body) document.body.appendChild(panel);
+    const rect = btn.getBoundingClientRect();
+    panel.style.position = 'fixed';
+    panel.style.top = (rect.bottom + 6) + 'px';
+    panel.style.right = (window.innerWidth - rect.right) + 'px';
+    panel.style.left = 'auto';
+  }
+
   panel.style.display = 'block';
 
   // Close on outside click — registered fresh each open, removed on close
   setTimeout(() => {
     document.addEventListener('click', function handler(e) {
-      if (!panel.contains(e.target) && e.target.id !== 'voLinkDropdown') {
+      if (!panel.contains(e.target) && e.target !== btn) {
         panel.style.display = 'none';
         document.removeEventListener('click', handler);
       }
@@ -3801,34 +3948,20 @@ function toggleViewOnlyLinkDropdown() {
 function renderViewOnlyLinkDropdown() {
   const panel = document.getElementById('voLinkDropdown');
   if (!panel) return;
-  const chosen = voGetLastChoice();
-  const tabs = ALL_VIEW_ONLY_TAB_IDS.map(id => {
-    const el = document.getElementById(id);
-    const suffix = id.replace('tab-', '');
-    const label = el ? el.textContent.trim() : suffix;
-    return { suffix, label };
-  }).filter(t => t.label);
-
+  const url = getPublicSiteUrl();
+  const hidden = getPublicHiddenTabs();
+  const checklistHtml = PUBLIC_TAB_OPTIONS.filter(([s]) => !STANDBY_TABS.includes(s)).map(([suffix, label]) => `
+    <label class="vo-tab-check">
+      <input type="checkbox" ${hidden.includes(suffix) ? '' : 'checked'} onchange="togglePublicTabVisibility('${suffix}')">
+      ${esc(label)}
+    </label>`).join('');
   panel.innerHTML = `
-    <div class="vo-dropdown-title">Choose what this link shows</div>
-    <div class="vo-tab-checklist" id="voTabChecklist">
-      ${tabs.map(t => `<label class="vo-tab-check"><input type="checkbox" value="${t.suffix}" ${chosen.includes(t.suffix) ? 'checked' : ''}> ${esc(t.label)}</label>`).join('')}
-    </div>
-    <button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;" onclick="generateViewOnlyLink()">Generate &amp; Copy Link</button>
-    <input type="text" readonly id="voGeneratedLinkField" value="" placeholder="Click above to generate a link…" onclick="this.select()" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:6px 8px;margin-top:10px;outline:none;">
-    <div class="vo-dropdown-note">Unchecked tabs won't appear for anyone using this link. Nothing is ever editable.</div>
+    <div class="vo-dropdown-title">Visible on public site</div>
+    <div class="vo-tab-checklist">${checklistHtml}</div>
+    <div class="vo-dropdown-note" style="margin-top:8px;padding-top:8px;">Unchecking one hides it immediately — no re-upload needed, updates the moment it syncs.</div>
+    <div class="vo-dropdown-title" style="margin-top:14px;">Public site link</div>
+    <input type="text" readonly value="${esc(url)}" onclick="this.select();document.execCommand('copy');" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:6px 8px;outline:none;">
   `;
-}
-
-function generateViewOnlyLink() {
-  const panel = document.getElementById('voLinkDropdown');
-  if (!panel) return;
-  const checked = Array.from(panel.querySelectorAll('#voTabChecklist input[type="checkbox"]:checked')).map(cb => cb.value);
-  if (!checked.length) { alert('Select at least one tab to include in the link.'); return; }
-  localStorage.setItem(VIEW_ONLY_LAST_CHOICE_KEY, JSON.stringify(checked));
-  const url = location.origin + location.pathname + '?view=public&tabs=' + checked.join(',');
-  const field = document.getElementById('voGeneratedLinkField');
-  if (field) { field.value = url; field.select(); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).catch(() => {});
   }
@@ -4011,7 +4144,7 @@ function mergeGames(local, remote) {
 // Tombstones: track ids deleted locally so a merge (from another device's stale
 // copy) never resurrects something the user intentionally removed.
 function markDeleted(kind, id) {
-  if (!state._deletedIds) state._deletedIds = { games: [], players: [] };
+  if (!state._deletedIds) state._deletedIds = { games: [], players: [], reports: [], follows: [] };
   if (!state._deletedIds[kind]) state._deletedIds[kind] = [];
   if (!state._deletedIds[kind].includes(id)) state._deletedIds[kind].push(id);
 }
@@ -4024,11 +4157,13 @@ function mergeRemoteIntoState(remote) {
   if (!remote) return;
 
   // Tombstones — union of both sides, so a delete on either device sticks.
-  const localDeleted  = state._deletedIds  || { games: [], players: [] };
-  const remoteDeleted = remote._deletedIds || { games: [], players: [] };
+  const localDeleted  = state._deletedIds  || { games: [], players: [], reports: [], follows: [] };
+  const remoteDeleted = remote._deletedIds || { games: [], players: [], reports: [], follows: [] };
   const deletedGames   = new Set([...(localDeleted.games||[]),   ...(remoteDeleted.games||[])]);
   const deletedPlayers = new Set([...(localDeleted.players||[]), ...(remoteDeleted.players||[])]);
-  state._deletedIds = { games: [...deletedGames], players: [...deletedPlayers] };
+  const deletedReports = new Set([...(localDeleted.reports||[]), ...(remoteDeleted.reports||[])]);
+  const deletedFollows = new Set([...(localDeleted.follows||[]), ...(remoteDeleted.follows||[])]);
+  state._deletedIds = { games: [...deletedGames], players: [...deletedPlayers], reports: [...deletedReports], follows: [...deletedFollows] };
 
   // MERGE games — union of local + remote, newer updatedAt wins on conflict.
   // IMPORTANT: we never let an empty local list erase remote games. Both sides contribute.
@@ -4074,10 +4209,11 @@ function mergeRemoteIntoState(remote) {
       playerMap[lp.id] = lp;
     } else {
       const rp = playerMap[lp.id];
-      // Merge follows by id — newer updatedAt wins
+      // Merge follows by id — newer updatedAt wins. Deleted follow ids are excluded
+      // from both sides so a delete can't get merged back in.
       const followMap = {};
-      (rp.follows||[]).forEach(f => { followMap[f.id] = f; });
-      (lp.follows||[]).forEach(f => { followMap[f.id] = followMap[f.id] ? newer(f, followMap[f.id]) : f; });
+      (rp.follows||[]).filter(f => !deletedFollows.has(f.id)).forEach(f => { followMap[f.id] = f; });
+      (lp.follows||[]).filter(f => !deletedFollows.has(f.id)).forEach(f => { followMap[f.id] = followMap[f.id] ? newer(f, followMap[f.id]) : f; });
       // Collapse duplicates that share a gameId — this catches the case where a game was
       // edited and re-finished before the removal of its old follow reached the cloud:
       // the old follow (still on remote) and the new one (freshly created, different id)
@@ -4089,10 +4225,11 @@ function mergeRemoteIntoState(remote) {
         byGame[f.gameId] = byGame[f.gameId] ? newer(f, byGame[f.gameId]) : f;
       });
       const dedupedFollows = [...Object.values(byGame), ...noGameId];
-      // Merge reports by id — newer updatedAt wins
+      // Merge reports by id — newer updatedAt wins. Deleted report ids are excluded
+      // from both sides so a delete can't get merged back in.
       const reportMap = {};
-      (rp.reports||[]).forEach(r => { reportMap[r.id] = r; });
-      (lp.reports||[]).forEach(r => { reportMap[r.id] = reportMap[r.id] ? newer(r, reportMap[r.id]) : r; });
+      (rp.reports||[]).filter(r => !deletedReports.has(r.id)).forEach(r => { reportMap[r.id] = r; });
+      (lp.reports||[]).filter(r => !deletedReports.has(r.id)).forEach(r => { reportMap[r.id] = reportMap[r.id] ? newer(r, reportMap[r.id]) : r; });
       // Player-level scalars: pick whichever player record was touched more recently
       const base = newer(lp, rp);
       playerMap[lp.id] = {
@@ -4118,6 +4255,8 @@ function mergeRemoteIntoState(remote) {
     }
     // One-time migrations that have already run anywhere (union, so none ever re-runs)
     if (remote.migrations) state.migrations = { ...remote.migrations, ...(state.migrations || {}) };
+    // Royals tab rankings: one object edited on the private site; the newer copy wins
+    if (remote.royalsRanks && (!state.royalsRanks || (remote.royalsRanks.at || '') > (state.royalsRanks.at || ''))) state.royalsRanks = remote.royalsRanks;
   }
 
   // Draft — only restore if genuinely unfinished, only if local has no draft of its own
@@ -4139,6 +4278,13 @@ function mergeRemoteIntoState(remote) {
 }
 
 let _pushInFlight = false;
+// Timestamp of the last time THIS device deliberately cleared its own draft
+// (finished a game, or explicitly abandoned one) — used by the pre-push safety
+// merge below to tell "I just intentionally cleared this" apart from "I never
+// had a draft opinion at all," so a device with nothing loaded (e.g. editing
+// reports on a computer while another device scores a game on a phone) doesn't
+// wipe out a genuinely active draft elsewhere.
+let _draftIntentionallyClearedAt = 0;
 // Queue of {resolve, reject} callbacks waiting for the next completed push.
 // When a push finishes it drains this queue so every waiter gets notified.
 let _pushWaiters = [];
@@ -4171,21 +4317,43 @@ async function pushToSupabase(force) {
     // (old data, autosave timer fires later) silently erasing a game or follow that
     // was published from another tab/device in the meantime.
     //
-    // draft_game is deliberately forced to match THIS tab's local state afterward,
-    // no matter what the merge decided — never let a remote draft_game get restored
-    // over what's actually true here. That's what caused the original bug this
-    // function's merge-removal was fixing; pinning it like this keeps that fix intact
-    // while still getting the safety of merging games/players.
+    // draft_game handling: if THIS device has a draft, it always wins (never let
+    // a stale remote copy overwrite active work here). If this device just
+    // deliberately cleared its own draft (published/abandoned) very recently,
+    // that clear is force-kept so a stale pre-clear remote copy can't resurrect
+    // it. Otherwise — this device never had a draft opinion — the remote's
+    // current draft is explicitly copied forward onto local state, so it
+    // actually survives this device's push instead of silently vanishing (every
+    // push overwrites the whole stored blob, not just changed fields, so simply
+    // not deleting the field locally isn't enough if it was never present here
+    // to begin with).
     try {
       const preCheck = await sbFetch('scouting_state?id=eq.main', {
         method: 'GET', headers: { 'Accept': 'application/json' }
       });
       if (preCheck && preCheck.length > 0 && preCheck[0].data) {
-        const localDraft = state.draft_game; // this tab's ground truth — always wins
+        const localDraft = state.draft_game; // this tab's ground truth, when it has one
         const localSelectedId = state.selectedId; // don't let a background push change what's on screen
+        const remoteDraft = preCheck[0].data.draft_game; // needed below — mergeRemoteIntoState never touches draft_game
         mergeRemoteIntoState(preCheck[0].data);
-        if (localDraft) state.draft_game = localDraft;
-        else delete state.draft_game;
+        if (localDraft) {
+          // This device actively has a draft in progress — it always wins.
+          state.draft_game = localDraft;
+        } else if (Date.now() - _draftIntentionallyClearedAt < 20000) {
+          // This device just deliberately cleared its own draft (finished a game,
+          // abandoned one) within the last 20s — force it to stay cleared even if
+          // remote still has a stale pre-clear copy.
+          delete state.draft_game;
+        } else if (remoteDraft) {
+          // This device never had a draft opinion at all (e.g. only editing
+          // reports) — carry the remote draft forward explicitly. Every push
+          // overwrites the ENTIRE stored blob, not just changed fields, so
+          // merely "not deleting" isn't enough — if draft_game isn't actually
+          // present on local state when this device pushes, it silently
+          // disappears from the cloud anyway. This is what makes another
+          // device's active draft actually survive a push from this one.
+          state.draft_game = remoteDraft;
+        }
         if (localSelectedId !== undefined) state.selectedId = localSelectedId;
         persistLocalState();
       }
@@ -4428,14 +4596,119 @@ document.addEventListener('keydown', function(e) {
 
 // ── ADD / EDIT PLAYER ─────────────────────────────────────────────────────────
 
-function openAddPlayerModal() {
+// ── FREE AGENCY TAG ──────────────────────────────────────────────────────────
+// A player-level tag: which free agent class (year) and which situation. Lives
+// on the player, so it applies to all of their follows/reports, and drives the
+// Rankings filters. Either half can be set on its own.
+const FA_TYPES = [['mlfa','ML Free Agent'], ['milbfa','Minor League FA'], ['rule5','Rule 5'], ['nontender','Non-Tender']];
+function faTypeLabel(v) { const t = FA_TYPES.find(x => x[0] === v); return t ? t[1] : ''; }
+function getPlayerFaTag(p) {
+  const year = String(p.faYear || '').trim();
+  const type = String(p.faType || '').trim();
+  if (!year && !type) return null;
+  return { year, type, label: faTypeLabel(type) };
+}
+function faTagText(p) { const t = getPlayerFaTag(p); return t ? [t.year, t.label].filter(Boolean).join(' · ') : ''; }
+function faBadgeHtml(p) { const txt = faTagText(p); return txt ? `<span class="fa-badge" title="Free agency tag">${esc(txt)}</span>` : ''; }
+// Years offered in the Rankings filter: this year through 9 years out, always
+// (so e.g. 2026 is there before anyone is tagged), plus any year already in use.
+function faFilterYears() {
+  const base = new Date().getFullYear(), set = new Set();
+  for (let y = base; y <= base + 9; y++) set.add(String(y));
+  state.players.forEach(p => { const y = String(p.faYear || '').trim(); if (y) set.add(y); });
+  return [...set].sort();
+}
+function populateFaSelects(year, type) {
+  const ySel = document.getElementById('f_faYear'), tSel = document.getElementById('f_faType');
+  if (ySel) {
+    const base = new Date().getFullYear(), yrs = [];
+    for (let y = base; y <= base + 9; y++) yrs.push(String(y));   // this year through 9 years out
+    if (year && !yrs.includes(String(year))) yrs.push(String(year)); // never drop an existing tag
+    yrs.sort();
+    ySel.innerHTML = '<option value="">—</option>' + yrs.map(y => `<option value="${y}">${y}</option>`).join('');
+    ySel.value = year ? String(year) : '';
+  }
+  if (tSel) {
+    tSel.innerHTML = '<option value="">—</option>' + FA_TYPES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+    tSel.value = type || '';
+  }
+}
+
+// Add a brand-new player already tagged with whatever class / situation is selected
+// in the Available filters, so adding a free agent class is just name + position.
+function addAvailablePlayer() {
+  const year = document.getElementById('rk_filter_fa_year')?.value || '';
+  const type = document.getElementById('rk_filter_fa_type')?.value || '';
+  openAddPlayerModal({ year, type, level: type === 'mlfa' ? 'MLB' : '' });
+}
+
+// One-time: put every amateur currently on the Amateur tab into the 2026 class.
+// Only fills in players with NO class yet (never overwrites one you've set), and only
+// ever runs once, so amateurs you add later (e.g. the 2027 class) are left alone.
+function migrateAmateurClass2026() {
+  if (VIEW_ONLY_MODE) return null;
+  state.migrations = state.migrations || {};
+  if (state.migrations.amateurClass2026) return null;
+  const now = new Date().toISOString();
+  let moved = 0, alreadyHadClass = 0;
+  (state.players || []).forEach(p => {
+    if (!['College', 'High School'].includes(p.level)) return;   // same test the Amateur tab uses
+    if (p.draftClass) { alreadyHadClass++; return; }
+    p.draftClass = '2026';
+    p.updatedAt = now;   // so this change wins when devices merge
+    moved++;
+  });
+  state.migrations.amateurClass2026 = true;
+  saveState();
+  if (moved) showSyncStatus('Amateur tab: ' + moved + ' player' + (moved !== 1 ? 's' : '') + ' set to the 2026 class', false);
+  return { moved, alreadyHadClass };
+}
+
+// One-time: stamp every existing report and follow with the org the player is with RIGHT NOW,
+// so next year, after players change teams, your 2026 entries still show the team they were
+// with when you wrote them. Only fills entries with no org yet; runs once.
+function migrateStampEntryOrg() {
+  if (VIEW_ONLY_MODE) return null;
+  state.migrations = state.migrations || {};
+  if (state.migrations.entryOrgStamp) return null;
+  const now = new Date().toISOString();
+  let reports = 0, follows = 0;
+  (state.players || []).forEach(p => {
+    const org = getPlayerCurrentOrg(p);    // read before anything is stamped
+    if (!org) return;
+    let touched = false;
+    (p.reports || []).forEach(r => { if (!r.org && !r.isDraft) { r.org = org; r.updatedAt = now; reports++; touched = true; } });
+    (p.follows || []).forEach(f => { if (!f.org) { f.org = org; f.updatedAt = now; follows++; touched = true; } });
+    if (touched) p.updatedAt = now;
+  });
+  state.migrations.entryOrgStamp = true;
+  saveState();
+  if (reports || follows) showSyncStatus('Recorded each player\'s current team on ' + reports + ' report' + (reports !== 1 ? 's' : '') + ' and ' + follows + ' follow' + (follows !== 1 ? 's' : ''), false);
+  return { reports, follows };
+}
+
+function populateDraftClassSelect(current) {
+  const sel = document.getElementById('f_draftClass');
+  if (!sel) return;
+  const yr = new Date().getFullYear(), years = [];
+  for (let y = yr + 3; y >= 2000; y--) years.push(String(y));
+  if (current && !years.includes(String(current))) years.push(String(current));   // never drop an existing value
+  sel.innerHTML = '<option value="">—</option>' + years.map(y => `<option value="${y}">${y}</option>`).join('');
+  sel.value = current ? String(current) : '';
+}
+
+function openAddPlayerModal(prefill) {
   state.editingPlayerId = null;
+  populateFaSelects(prefill?.year || '', prefill?.type || '');
+  populateDraftClassSelect('');
   document.getElementById('playerModalTitle').textContent = 'New Player Profile';
   ['name','position','org','level','birthdate','height','weight','bats','throws','hometown',
    'draftYear','draftRound','draftPick','school','amateurBonus','intlClass','intlBonus']
     .forEach(k => { const el = document.getElementById('f_'+k); if (el) el.value = ''; });
   setSigningType('none');
+  if (prefill?.level) { const lv = document.getElementById('f_level'); if (lv) lv.value = prefill.level; }
   openModal('playerModal');
+  setTimeout(() => document.getElementById('f_name')?.focus(), 50);
 }
 
 function openEditPlayerModal(id) {
@@ -4447,8 +4720,11 @@ function openEditPlayerModal(id) {
   document.getElementById('playerModalTitle').textContent = 'Edit Player';
   set('f_name',       p.name);
   set('f_position',   p.position);
-  set('f_org',        p.org);
+  set('f_org',        getPlayerCurrentOrg(p));
+  ensureSelectValue('f_org', getPlayerCurrentOrg(p));
   set('f_level',      p.level);
+  populateFaSelects(p.faYear, p.faType);
+  populateDraftClassSelect(p.draftClass);
   set('f_birthdate',  p.birthdate);
   set('f_height',     p.height);
   set('f_weight',     p.weight);
@@ -4474,6 +4750,9 @@ function savePlayer() {
     position:      document.getElementById('f_position').value,
     org:           document.getElementById('f_org').value,
     level:         document.getElementById('f_level').value,
+    faYear:        document.getElementById('f_faYear')?.value || '',
+    faType:        document.getElementById('f_faType')?.value || '',
+    draftClass:    document.getElementById('f_draftClass')?.value || '',
     birthdate:     document.getElementById('f_birthdate').value,
     height:        document.getElementById('f_height').value,
     weight:        document.getElementById('f_weight').value,
@@ -4500,7 +4779,9 @@ function savePlayer() {
         playerCategory: existing.playerCategory,
         hometown:       existing.hometown,
       };
-      Object.assign(existing, { ...data, ...preserved, updatedAt: new Date().toISOString() });
+      const now = new Date().toISOString();
+      const orgChanged = (data.org || '') !== (getPlayerCurrentOrg(existing) || '');
+      Object.assign(existing, { ...data, ...preserved, updatedAt: now, ...(orgChanged ? { orgChangedAt: now } : {}) });
     }
   } else {
     const newPlayer = { ...data, id: uid(), updatedAt: new Date().toISOString(), reports: [] };
@@ -4513,6 +4794,9 @@ function savePlayer() {
   renderSidebar();
   renderDetail();
   updateCountBadge();
+  // Keep the Rankings list current if that's where a player was just added/edited from
+  if (document.getElementById('tabpage-rankings')?.classList.contains('active')) renderRankings();
+  if (document.getElementById('tabpage-royals')?.classList.contains('active')) renderRoyals();
 }
 
 // ── DELETE PLAYER ─────────────────────────────────────────────────────────────
@@ -4661,6 +4945,7 @@ function openAddReportModal() {
   document.getElementById('r_date').value = today;
   document.getElementById('r_location').value = '';
   document.getElementById('r_report_level').value = '';
+  populateReportOrg(getPlayerCurrentOrg(p));
   document.getElementById('r_impact').value = '';
   _clearSections();
   setReportPlayerType(null);
@@ -4711,6 +4996,7 @@ function autoSaveReportDraft() {
     date:             document.getElementById('r_date').value,
     location:         document.getElementById('r_location').value.trim(),
     reportLevel:      document.getElementById('r_report_level').value || '',
+    org:              document.getElementById('r_org') ? document.getElementById('r_org').value : (p.reports[idx].org || ''),
     text,
     impact:           document.getElementById('r_impact').value.trim(),
     playerType,
@@ -4766,6 +5052,7 @@ function openEditReportModal(rid) {
   document.getElementById('r_date').value = r.date || '';
   document.getElementById('r_location').value = r.location || '';
   document.getElementById('r_report_level').value = r.reportLevel || '';
+  populateReportOrg(r.org || getPlayerCurrentOrg(p));
   document.getElementById('r_text').value = r.playerType ? '' : (r.text || '');
   document.getElementById('r_impact').value = r.impact || '';
   _clearSections();
@@ -4847,7 +5134,7 @@ function saveReport() {
     date,
     location:          document.getElementById('r_location').value.trim(),
     reportLevel:       document.getElementById('r_report_level').value || '',
-    org:               p.org || '',
+    org:               document.getElementById('r_org')?.value || getPlayerCurrentOrg(p),
     text,
     impact:            document.getElementById('r_impact').value.trim(),
     playerType,
@@ -4880,6 +5167,7 @@ function confirmDeleteReport(rid) {
   document.getElementById('confirmActionBtn').onclick = () => {
     const p = state.players.find(x => x.id === state.selectedId);
     if (p) p.reports = p.reports.filter(x => x.id !== rid);
+    markDeleted('reports', rid);
     saveState();
     closeModal('confirmModal');
     renderDetail();
@@ -4904,7 +5192,13 @@ function getPlayerPositions(p) {
 }
 
 // The player's CURRENT org — whichever follow or report is most recent by date,
-// not the static org field set once when the player was first added.
+// not the static org field set once when the player was first added. A follow
+// captures which team the player was actually with for that specific scorecard
+// game; a report snapshots whatever the org was at the time it was written. If
+// a player moves teams, adding a new follow/report under the new team
+// automatically becomes their displayed org everywhere, without needing to go
+// edit the player record by hand. Falls back to the static field for players
+// with no dated org data yet (all pre-existing data before this).
 function getPlayerCurrentOrg(p) {
   const candidates = [];
   (p.follows || []).forEach(f => {
@@ -4913,30 +5207,56 @@ function getPlayerCurrentOrg(p) {
   (p.reports || []).forEach(r => {
     if (r.org) candidates.push({ date: r.date || r.updatedAt || '', org: r.org });
   });
+  // A team set by hand on the player (Edit Player) counts as of the moment it was set
+  if (p.orgChangedAt && p.org) candidates.push({ date: p.orgChangedAt, org: p.org });
   if (!candidates.length) return p.org || '';
   candidates.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return candidates[0].org;
 }
 
-// ── FREE AGENCY TAG ──────────────────────────────────────────────────────────
-const FA_TYPES = [['mlfa','ML Free Agent'], ['milbfa','Minor League FA'], ['rule5','Rule 5'], ['nontender','Non-Tender']];
-function faTypeLabel(v) { const t = FA_TYPES.find(x => x[0] === v); return t ? t[1] : ''; }
-function getPlayerFaTag(p) {
-  const year = String(p.faYear || '').trim();
-  const type = String(p.faType || '').trim();
-  if (!year && !type) return null;
-  return { year, type, label: faTypeLabel(type) };
+// Small "team at the time" label for report and follow cards. Gold when the player has
+// since moved, so you can see at a glance what you thought of them under another club.
+function orgAtTimeChip(org, p) {
+  if (!org) return '';
+  const now = getPlayerCurrentOrg(p);
+  const moved = !!now && org !== now;
+  return `<span title="${moved ? 'Org at the time (now with ' + esc(now) + ')' : 'Org at the time'}" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.5px;color:${moved ? '#e6b432' : 'var(--text3)'};">${esc(org)}</span>`;
 }
-function faTagText(p) { const t = getPlayerFaTag(p); return t ? [t.year, t.label].filter(Boolean).join(' · ') : ''; }
-function faBadgeHtml(p) { const txt = faTagText(p); return txt ? `<span class="fa-badge" title="Free agency tag">${esc(txt)}</span>` : ''; }
-// Years offered in the Rankings filter: this year through 9 years out, always
-// (so e.g. 2026 is there before anyone is tagged), plus any year already in use.
-function faFilterYears() {
-  const base = new Date().getFullYear(), set = new Set();
-  for (let y = base; y <= base + 9; y++) set.add(String(y));
-  state.players.forEach(p => { const y = String(p.faYear || '').trim(); if (y) set.add(y); });
-  return [...set].sort();
+
+// Org dropdown options for the report / follow forms: every MLB org, plus any other org
+// already in your data, plus whatever is currently selected so it is never dropped.
+function orgOptionsHtml(selected) {
+  const base = new Set(MLB_ORGS), extras = new Set();
+  (state.players || []).forEach(pl => {
+    [pl.org, ...(pl.follows || []).map(f => f.org), ...(pl.reports || []).map(r => r.org)]
+      .forEach(o => { if (o && !base.has(o)) extras.add(o); });
+  });
+  if (selected && !base.has(selected)) extras.add(selected);
+  const all = ['', ...MLB_ORGS, ...[...extras].sort()];
+  return all.map(o => `<option value="${esc(o)}"${o === (selected || '') ? ' selected' : ''}>${o ? esc(o) : '— none —'}</option>`).join('');
 }
+function populateReportOrg(selected) {
+  const el = document.getElementById('r_org');
+  if (el) el.innerHTML = orgOptionsHtml(selected);
+}
+function ensureSelectValue(id, value) {
+  const el = document.getElementById(id);
+  if (!el || !value) return;
+  if (![...el.options].some(o => o.value === value)) el.add(new Option(value, value));
+  el.value = value;
+}
+// Turn a scorecard team name ("Royals", "Kansas City Royals") into an MLB org when it clearly
+// is one. Minor league affiliate names don't match and return '' (the caller then uses the org
+// the player is already with, instead of inventing an org called "Omaha Storm Chasers").
+function matchMlbOrg(text) {
+  const t = String(text || '').trim().toLowerCase();
+  if (!t) return '';
+  let hit = MLB_ORGS.filter(o => o.toLowerCase() === t);
+  if (!hit.length) hit = MLB_ORGS.filter(o => t.includes(o.toLowerCase()));
+  if (!hit.length) hit = MLB_ORGS.filter(o => o.toLowerCase().endsWith(' ' + t));
+  return hit.length === 1 ? hit[0] : '';
+}
+
 
 // ── REPORT DATES ─────────────────────────────────────────────────────────────
 // A player's "report date" is that of their finished reports; a player with no report
@@ -5579,17 +5899,18 @@ function sortPitchesArray(pitches) {
 }
 
 // Canonical tool-grade coloring — single source of truth for the red-to-green
-// intensity scale used everywhere a numeric 20-80 grade needs a color:
+// intensity scale used everywhere a numeric 20-80 grade needs a color, so every
+// part of the app agrees on what a given grade looks like:
 //   <=30 very red, 35 mid-red, 40 light red, 45/50 uncolored, 55 light green, >=60 very green
 function gradeColorHex(v) {
   const n = parseInt(v) || 0;
   if (!n) return 'var(--text4)';
-  if (n <= 30) return '#c73e3e';
-  if (n <= 35) return '#c85a45';
-  if (n <= 40) return '#d4816a';
-  if (n <= 50) return 'var(--text2)';
-  if (n <= 55) return '#8fde6a';
-  return '#2f9e68';
+  if (n <= 30) return '#c73e3e';       // very red (darker)
+  if (n <= 35) return '#c85a45';       // red — between the 30 and 40 shades (darker)
+  if (n <= 40) return '#d4816a';       // lighter red (darker than before)
+  if (n <= 50) return 'var(--text2)';  // 45 & 50 — uncolored / neutral
+  if (n <= 55) return '#8fde6a';       // light green
+  return '#2f9e68';                    // 60+ — very green (darker)
 }
 
 function gradeClass(val) {
@@ -5951,8 +6272,10 @@ function renderDetail() {
   const pills = [
     _positions.length && `<span class="bio-pill accent">${esc(_positions.join(', '))}</span>`,
     p.level    && `<span class="bio-pill level">${esc(p.level)}</span>`,
-    _currentOrg && `<span class="bio-pill">${esc(_currentOrg)}</span>`,
-    faTagText(p) && `<span class="bio-pill fa" title="Free agency tag">FA · ${esc(faTagText(p))}</span>`,
+    _currentOrg && `<span class="bio-pill" ${VIEW_ONLY_MODE ? '' : `style="cursor:pointer;" onclick="openEditPlayerModal('${p.id}')" title="Click to update their team"`}>${esc(_currentOrg)}</span>`,
+    faTagText(p)
+      ? `<span class="bio-pill fa" ${VIEW_ONLY_MODE ? '' : `style="cursor:pointer;" onclick="openEditPlayerModal('${p.id}')"`} title="Free agency tag">FA · ${esc(faTagText(p))}</span>`
+      : (!VIEW_ONLY_MODE && `<span class="bio-pill fa" style="cursor:pointer;opacity:.75;border-style:dashed;" onclick="openEditPlayerModal('${p.id}')" title="Tag as a free agent class">+ FA tag</span>`),
     p.bats && p.throws && `<span class="bio-pill">B/T: ${esc(p.bats)}/${esc(p.throws)}</span>`,
     p.birthdate && calcAge(p.birthdate) !== null && `<span class="bio-pill">Age ${calcAge(p.birthdate).toFixed(1)}</span>`,
   ].filter(Boolean).join('');
@@ -5991,7 +6314,7 @@ function renderDetail() {
               ${isDraft ? `<span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;background:rgba(230,180,50,.15);color:#e6b432;border:1px solid rgba(230,180,50,.4);padding:2px 7px;border-radius:3px;">DRAFT</span>` : ''}
               ${ofp ? `<span class="report-card-ofp-badge">${ofp}</span>` : ''}
               <div>
-                <div class="report-card-date">${fmtDate(r.date)}${r.reportLevel ? ` · <span style="color:var(--accent)">${esc(r.reportLevel)}</span>` : ''}</div>
+                <div class="report-card-date">${fmtDate(r.date)}${r.reportLevel ? ` · <span style="color:var(--accent)">${esc(r.reportLevel)}</span>` : ''}${r.org ? ' &middot; ' + orgAtTimeChip(r.org, p) : ''}</div>
                 ${r.location ? `<div class="report-card-loc">📍 ${esc(r.location)}</div>` : ''}
                 ${r.writtenAsProspect ? `<div style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:#e6b432;margin-top:1px;">PROSPECT</div>` : ''}
               </div>
@@ -6083,8 +6406,16 @@ function updateCountBadge() {
 // ── TAB SWITCHING ─────────────────────────────────────────────────────────────
 
 function switchTab(name) {
+  if (name === 'royals' && VIEW_ONLY_MODE) name = 'reports';   // the Royals tab is private-only
   if (STANDBY_TABS.includes(name)) name = 'reports'; // a tab on standby can't be opened, even from a saved last-tab or a link
   applyStandbyTabs();
+  // Defensive flush: force a save any time we're navigating away from Scorecard
+  // with a game in progress — redundant with the per-field saves already in
+  // place, but cheap insurance against any edit path that might not trigger one.
+  if (name !== 'scorecard' && activeGame && !VIEW_ONLY_MODE) {
+    saveDraftGame();
+  }
+
   // Self-heal: if tabpage-checklist is nested inside tabpage-scorecard (cached HTML bug), fix it
   const _sc = document.getElementById('tabpage-scorecard');
   const _cl = document.getElementById('tabpage-checklist');
@@ -6103,6 +6434,7 @@ function switchTab(name) {
   if(tabPage) tabPage.classList.add('active');
   if (name === 'reports') renderReports();
   if (name === 'amateur') renderAmateurReports();
+  if (name === 'royals') renderRoyals();
   if (name === 'rankings') {
     // Auto-seed by grade if no custom order has been saved yet
     const existingOrder = loadRankOrder();
@@ -6114,6 +6446,13 @@ function switchTab(name) {
   if (name === 'gradescale') { renderGradeScale(); renderToolExamples(); }
   if (name === 'add') { initBirthdayDropdowns(); initPitchGradeSelects(); }
   window.scrollTo(0, 0);
+
+  // Remember where we are so a refresh comes back here, not always to Pro.
+  // 'add' is a transient in-flow tab (reached from a button, not a real
+  // destination) — skip persisting that one specifically.
+  if (name !== 'add' && !VIEW_ONLY_MODE) {
+    try { localStorage.setItem(LAST_TAB_KEY, name); } catch (e) {}
+  }
 }
 
 // ── REPORTS FEED ──────────────────────────────────────────────────────────────
@@ -6357,7 +6696,7 @@ function renderReports() {
   }
 
   const isAmateurPlayer = p => (['College','High School'].includes(p.level)) && !getPlayerCurrentOrg(p);
-  let allPlayers = state.players.filter(p => !isAmateurPlayer(p) && getPlayerFTP(p) > 0);
+  let allPlayers = state.players.filter(p => !isAmateurPlayer(p));
 
   // Apply filters
   allPlayers = allPlayers.filter(p => {
@@ -6393,7 +6732,10 @@ function renderReports() {
     byOrg[org].push(p);
   });
 
-  // Sort players within each org
+  // Sort players within each org — grade first (descending), interest level as
+  // the tiebreaker whenever two players share the same grade. Since this runs
+  // fresh on every render, a player lands in the correct spot the moment their
+  // grade changes — no manual reordering needed.
   const sortPlayers = (players) => {
     return [...players].sort((a, b) => {
       if (sortBy === 'player_az') return a.name.localeCompare(b.name);
@@ -6922,12 +7264,12 @@ const GRADE_SCALE_DEFAULTS = {
 };
 function gsColorFor(grade) {
   const n = parseInt(grade) || 0;
-  if (n <= 30) return { bg: 'rgba(199,62,62,.12)', border: 'rgba(199,62,62,.35)', text: '#c73e3e' };
-  if (n <= 35) return { bg: 'rgba(200,90,69,.12)', border: 'rgba(200,90,69,.35)', text: '#c85a45' };
-  if (n <= 40) return { bg: 'rgba(212,129,106,.12)', border: 'rgba(212,129,106,.35)', text: '#d4816a' };
-  if (n <= 50) return { bg: 'var(--surface2)', border: 'var(--border)', text: 'var(--text2)' };
-  if (n <= 55) return { bg: 'rgba(143,222,106,.12)', border: 'rgba(143,222,106,.35)', text: '#8fde6a' };
-  return { bg: 'rgba(47,158,104,.12)', border: 'rgba(47,158,104,.35)', text: '#2f9e68' };
+  if (n <= 30) return { bg: 'rgba(199,62,62,.12)', border: 'rgba(199,62,62,.35)', text: '#c73e3e' };     // very red
+  if (n <= 35) return { bg: 'rgba(200,90,69,.12)', border: 'rgba(200,90,69,.35)', text: '#c85a45' };      // red (30-40)
+  if (n <= 40) return { bg: 'rgba(212,129,106,.12)', border: 'rgba(212,129,106,.35)', text: '#d4816a' };  // lighter red
+  if (n <= 50) return { bg: 'var(--surface2)', border: 'var(--border)', text: 'var(--text2)' };          // 45 & 50 — uncolored
+  if (n <= 55) return { bg: 'rgba(143,222,106,.12)', border: 'rgba(143,222,106,.35)', text: '#8fde6a' };  // light green
+  return { bg: 'rgba(47,158,104,.12)', border: 'rgba(47,158,104,.35)', text: '#2f9e68' };                 // 60+ very green
 }
 
 let gradeScale = { hitter: {}, pitcher: {} };
@@ -7593,8 +7935,9 @@ function getEffectiveInterest(p) {
   return candidates[0].interest;
 }
 
-// Overall grade = average of all report grades if any reports exist,
-// otherwise average of all follow grades. Reports and follows are never blended.
+// Overall grade = the single most recent grade across ALL sources (reports and
+// follows), by date — whichever was actually written most recently wins, no
+// averaging and no source ever trumps the other just because it's a report.
 function _mostRecentGrade(p) {
   const candidates = [];
   (p.reports || []).forEach(r => {
@@ -7617,7 +7960,7 @@ function getPlayerFTP(p) {
   return grade ? grade.value : 0;
 }
 
-// Returns where the displayed grade comes from
+// Returns where the displayed (most recent) grade comes from
 function getGradeSource(p) {
   const grade = _mostRecentGrade(p);
   return grade ? grade.source : '—';
@@ -7828,6 +8171,13 @@ function _renderRankingsInner(feed) {
   }
   const filterFaType = document.getElementById('rk_filter_fa_type')?.value || '';
   const filterFaLevel = document.getElementById('rk_filter_fa_level')?.value || '';
+  // "Want" marks: a checkbox column on the Offseason Availability list (private site only)
+  const wantSel = document.getElementById('rk_filter_fa_want');
+  if (wantSel) {
+    const wantTotal = state.players.filter(p => p.want && getPlayerFaTag(p)).length;
+    wantSel.options[1].textContent = 'Want only (' + wantTotal + ')';
+  }
+  const filterFaWant = wantSel ? wantSel.value : '';
   const availSort = document.getElementById('rk_avail_sort')?.value || 'rank';
   const filterFaGrade = document.getElementById('rk_filter_fa_grade')?.value || '';
   const rankTab = document.getElementById('rk_tab_mlb')?.classList.contains('active') ? 'mlb'
@@ -7835,6 +8185,8 @@ function _renderRankingsInner(feed) {
   const isAvail = rankTab === 'available';
   const groupedAvail = isAvail && availSort !== 'rank';
   const isDragMode     = _rankSort === 'drag' && !groupedAvail;
+  const wantCol = isAvail && !VIEW_ONLY_MODE;       // extra Want column only where it can be edited
+  const wantExtra = wantCol ? 1 : 0;
 
   // Populate org filter dropdown dynamically
   const orgSel = document.getElementById('rk_filter_org');
@@ -7847,6 +8199,19 @@ function _renderRankingsInner(feed) {
     filterOrg = orgSel.value;
   }
 
+  // MLB tab only ever shows one org at a time — seeing every MLB player across
+  // every org at once isn't maintainable to keep ranked. Prospects intentionally
+  // has no such restriction, so it can work like a cross-org top-100 list.
+  if (rankTab === 'mlb' && !filterOrg) {
+    const countEl = document.getElementById('rk_result_count');
+    if (countEl) countEl.textContent = '0 players';
+    feed.innerHTML = `<div class="rankings-empty">
+      <div class="rankings-empty-hed">Select an Org</div>
+      <div class="rankings-empty-sub">MLB rankings show one organization at a time — pick an org above to see its MLB players.</div>
+    </div>`;
+    return;
+  }
+
   reconcileRankMeta();
   const customOrder = loadRankOrder();
 
@@ -7854,10 +8219,9 @@ function _renderRankingsInner(feed) {
   let players = state.players.filter(p => {
     if (p.playerCategory === 'amateur') return false;
     if (['College','High School'].includes(p.level) && !getPlayerCurrentOrg(p)) return false;
-    if (getPlayerFTP(p) <= 0) return false;
     if (isAvail) {
       // Available Players: anyone tagged with a free agent class / situation, across
-      // every level and club (the public site still only shows graded players).
+      // every level and club, including tagged players with no report or follow yet.
       const t = getPlayerFaTag(p);
       if (!t) return false;
       if (filterFaYear && t.year !== filterFaYear) return false;
@@ -7865,10 +8229,12 @@ function _renderRankingsInner(feed) {
       const isMlbLevel = (p.level || '').toUpperCase() === 'MLB';
       if (filterFaLevel === 'mlb' && !isMlbLevel) return false;
       if (filterFaLevel === 'milb' && isMlbLevel) return false;
+      if (filterFaWant === 'yes' && !p.want) return false;
+      if (filterFaWant === 'no' && p.want) return false;
       const faGrade = getPlayerFTP(p);
       if (filterFaGrade === 'none' && faGrade > 0) return false;
       if (filterFaGrade && filterFaGrade !== 'none' && faGrade < parseInt(filterFaGrade, 10)) return false;
-    }
+    } else if (!(p.reports?.length || p.follows?.length)) return false;
     if (filterInterest && getEffectiveInterest(p) !== filterInterest) return false;
     if (filterPos && p.position !== filterPos) return false;
     if (filterOrg && getPlayerCurrentOrg(p) !== filterOrg) return false;
@@ -7944,7 +8310,7 @@ function _renderRankingsInner(feed) {
   if (players.length === 0) {
     feed.innerHTML = `<div class="rankings-empty">
       <div class="rankings-empty-hed">${isAvail ? 'No Offseason Players Found' : 'No ' + (rankTab === 'mlb' ? 'MLB Players' : 'Prospects') + ' Found'}</div>
-      <div class="rankings-empty-sub">${isAvail ? 'No graded players match these filters. Players appear here once they are tagged with a free agent class or situation.' : rankTab === 'mlb' ? 'Players show here once their level is set to MLB, or a report/follow is logged at the MLB level' : 'Players show here once they have a report or follow and their level isn\'t MLB'}</div>
+      <div class="rankings-empty-sub">${isAvail ? 'No players match these filters. Players appear here once they are tagged with a free agent class or situation: click + FA tag on a player profile.' : rankTab === 'mlb' ? 'Players show here once their level is set to MLB, or a report/follow is logged at the MLB level' : 'Players show here once they have a report or follow and their level isn\'t MLB'}</div>
     </div>`;
     return;
   }
@@ -7968,15 +8334,19 @@ function _renderRankingsInner(feed) {
     const dragHandle = isDragMode
       ? `<td class="rank-drag-handle" onclick="event.stopPropagation()" title="Drag to reorder">⠿</td>`
       : '';
-    const colspan = isDragMode ? 8 : 7;   // every column in the table
+    const colspan = (isDragMode ? 8 : 7) + wantExtra;   // every column in the table
     const gradeSource = getGradeSource(p);
     const gradeSourceColor = gradeSource === 'Report' ? '#47c88a' : gradeSource === 'Follow' ? '#5ba4cf' : 'var(--text4)';
     const ofpColor = gradeColorHex(ftp);
     const rowCurrentOrg = getPlayerCurrentOrg(p);
 
-    return `<tr class="rank-row rank-row-${il}" data-pid="${p.id}" draggable="${isDragMode}" onclick="goToRankPlayer('${p.id}')">
+    const wantTd = wantCol
+      ? `<td class="center" onclick="event.stopPropagation()" draggable="false"><input type="checkbox" class="want-cb" data-vosafe="true" ${p.want ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleWant('${p.id}', this.checked)" title="Mark as Want"></td>`
+      : '';
+    return `<tr class="rank-row rank-row-${il}${wantCol && p.want ? ' rank-row-want' : ''}" data-pid="${p.id}" draggable="${isDragMode}" onclick="goToRankPlayer('${p.id}')">
       ${dragHandle}
       <td class="rank-num">${rank}</td>
+      ${wantTd}
       <td>
         <div style="display:flex;align-items:center;gap:8px;">
           <div>
@@ -8014,6 +8384,7 @@ function _renderRankingsInner(feed) {
       <tr>
         ${handleCol}
         <th class="num" style="width:44px;">#</th>
+        ${wantCol ? '<th class="center" style="width:64px;">Want</th>' : ''}
         <th>Player</th>
         <th style="width:64px;">POS</th>
         <th class="center" style="width:64px;">FTP</th>
@@ -8048,7 +8419,7 @@ function _renderRankingsInner(feed) {
       cmp = (a, b) => orgOf(a).localeCompare(orgOf(b)) || byGrade(a, b);
     }
     players.sort(cmp);
-    const groupRow = (label, count) => `<tr><td colspan="7" style="padding:0;">
+    const groupRow = (label, count) => `<tr><td colspan="${7 + wantExtra}" style="padding:0;">
       <div class="rank-tier-header">
         <div class="rank-tier-dot" style="background:#e6b432;"></div>
         <span class="rank-tier-label" style="color:#e6b432;">${esc(label)}</span>
@@ -8069,7 +8440,7 @@ function _renderRankingsInner(feed) {
     const stdPlayers  = players.filter(p => getEffectiveInterest(p) === 'standard');
     const lowPlayers  = players.filter(p => getEffectiveInterest(p) === 'low');
     let rankCursor = 1;
-    const tierRow = (color, label, count) => `<tr><td colspan="${isDragMode ? 8 : 7}" style="padding:0;">
+    const tierRow = (color, label, count) => `<tr><td colspan="${(isDragMode ? 8 : 7) + wantExtra}" style="padding:0;">
       <div class="rank-tier-header">
         <div class="rank-tier-dot" style="background:${color};"></div>
         <span class="rank-tier-label" style="color:${color};">${label}</span>
@@ -8097,6 +8468,250 @@ function goToRankPlayer(playerId) {
   switchTab('players');
   renderSidebar();
   renderDetail();
+}
+
+// Mark / unmark a player as "Want" (Offseason Availability list). Saved on the player so
+// it syncs like everything else; bumping updatedAt makes the change win when devices merge.
+function toggleWant(playerId, checked) {
+  if (VIEW_ONLY_MODE) return;
+  const p = state.players.find(x => x.id === playerId);
+  if (!p) return;
+  p.want = !!checked;
+  p.updatedAt = new Date().toISOString();
+  saveState();
+  renderRankings();   // refresh the highlight, the Want count, and the Want filter
+}
+
+// ══ ROYALS TAB ═══════════════════════════════════════════════════════════════
+// Private tab: every player currently with the Royals, ranked your way. Four views:
+//   Prospects  - everyone not at MLB, one org-wide order
+//   By Level   - a separate order inside each level (the MLB group is the MLB order)
+//   By ETA     - grouped by expected MLB year (set per player right in the table)
+//   MLB        - the players at the MLB level, in their own order
+// Rank orders are stored in state.royalsRanks (synced), as lists of player ids.
+const ROYALS_ORG = 'Kansas City Royals';
+const ROYALS_LEVELS = ['MLB', 'AAA', 'AA', 'A+', 'A', 'Low A', 'Rookie', 'DSL', "Int'l"];
+let _royalsView = 'overall';
+let _royalsDrag = null;
+
+function isRoyalsMlb(p) { return String(p.level || '').toUpperCase() === 'MLB'; }
+function isRoyalsPlayer(p) {
+  if (p.playerCategory === 'amateur') return false;
+  if (['College', 'High School'].includes(p.level)) return false;
+  return getPlayerCurrentOrg(p) === ROYALS_ORG;
+}
+function getRoyalsPlayers() { return (state.players || []).filter(isRoyalsPlayer); }
+
+function royalsRanks() {
+  if (!state.royalsRanks) state.royalsRanks = { overall: [], mlb: [], levels: {}, at: '' };
+  if (!state.royalsRanks.levels) state.royalsRanks.levels = {};
+  return state.royalsRanks;
+}
+// list keys: 'overall' (not at MLB) | 'mlb' | 'level:<level>'  ('level:MLB' is the same list as 'mlb')
+function royalsListPlayers(key, all) {
+  if (key === 'overall') return all.filter(p => !isRoyalsMlb(p));
+  if (key === 'mlb' || key === 'level:MLB') return all.filter(isRoyalsMlb);
+  const lvl = key.slice(6);
+  return all.filter(p => (p.level || '') === lvl);
+}
+function royalsStoredOrder(key) {
+  const r = royalsRanks();
+  if (key === 'overall') return r.overall || [];
+  if (key === 'mlb' || key === 'level:MLB') return r.mlb || [];
+  return r.levels[key.slice(6)] || [];
+}
+function royalsByGrade(a, b) {
+  return (getPlayerFTP(b) - getPlayerFTP(a))
+    || (interestScore(getEffectiveInterest(b)) - interestScore(getEffectiveInterest(a)))
+    || (a.name || '').localeCompare(b.name || '');
+}
+// Your saved order first; anyone not ranked yet goes at the bottom (best grade first) until you place them.
+function royalsOrdered(key, all) {
+  const players = royalsListPlayers(key, all);
+  const byId = new Map(players.map(p => [p.id, p]));
+  const out = [], seen = new Set();
+  royalsStoredOrder(key).forEach(id => { const p = byId.get(id); if (p && !seen.has(id)) { out.push(p); seen.add(id); } });
+  players.filter(p => !seen.has(p.id)).sort(royalsByGrade).forEach(p => out.push(p));
+  return out;
+}
+function saveRoyalsList(key, ids) {
+  const r = royalsRanks();
+  if (key === 'overall') r.overall = ids;
+  else if (key === 'mlb' || key === 'level:MLB') r.mlb = ids;
+  else r.levels[key.slice(6)] = ids;
+  r.at = new Date().toISOString();
+  saveState();
+}
+function setRoyalsRank(key, id, n) {
+  if (VIEW_ONLY_MODE) return;
+  const ids = royalsOrdered(key, getRoyalsPlayers()).map(p => p.id);
+  const from = ids.indexOf(id);
+  if (from < 0) return;
+  ids.splice(from, 1);
+  const to = Math.max(0, Math.min(ids.length, (parseInt(n, 10) || 1) - 1));
+  ids.splice(to, 0, id);
+  saveRoyalsList(key, ids);
+  renderRoyals();
+}
+function royalsDragStart(e, id, key) {
+  _royalsDrag = { id, key };
+  try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } catch (_) {}
+}
+function royalsDrop(e, key, targetRank) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (!_royalsDrag || _royalsDrag.key !== key) return;
+  const id = _royalsDrag.id;
+  _royalsDrag = null;
+  setRoyalsRank(key, id, targetRank);
+}
+function setPlayerEta(id, v) {
+  if (VIEW_ONLY_MODE) return;
+  const p = state.players.find(x => x.id === id);
+  if (!p) return;
+  p.eta = v || '';
+  p.updatedAt = new Date().toISOString();
+  saveState();
+  renderRoyals();
+}
+function royalsEtaOptions(selected) {
+  const base = new Date().getFullYear(), yrs = [];
+  for (let y = base; y <= base + 8; y++) yrs.push(String(y));
+  if (selected && !yrs.includes(String(selected))) yrs.push(String(selected));
+  yrs.sort();
+  return '<option value="">—</option>' + yrs.map(y => `<option value="${y}"${String(selected) === y ? ' selected' : ''}>${y}</option>`).join('');
+}
+function royalsLevelsPresent(all) {
+  const present = new Set(all.map(p => p.level || ''));
+  const known = ROYALS_LEVELS.filter(l => present.has(l));
+  const other = [...present].filter(l => l && !ROYALS_LEVELS.includes(l)).sort();
+  return [...known, ...other, ...(present.has('') ? [''] : [])];
+}
+function setRoyalsView(v) {
+  _royalsView = v;
+  ['overall', 'level', 'eta', 'mlb'].forEach(x => document.getElementById('ry_view_' + x)?.classList.toggle('active', x === v));
+  renderRoyals();
+}
+function autoRankRoyals() {
+  if (VIEW_ONLY_MODE) return;
+  const all = getRoyalsPlayers();
+  let keys = [];
+  if (_royalsView === 'overall') keys = ['overall'];
+  else if (_royalsView === 'mlb') keys = ['mlb'];
+  else if (_royalsView === 'level') keys = royalsLevelsPresent(all).map(l => l === 'MLB' ? 'mlb' : 'level:' + l);
+  if (!keys.length) return;
+  if (!confirm('Re-rank by grade, then grade level? This replaces your manual order for this view.')) return;
+  keys.forEach(k => saveRoyalsList(k, royalsListPlayers(k, all).slice().sort(royalsByGrade).map(p => p.id)));
+  renderRoyals();
+}
+
+function renderRoyals() {
+  const feed = document.getElementById('royalsFeed');
+  if (!feed) return;
+  const all = getRoyalsPlayers();
+  const esc2 = esc;
+
+  // filters (position list comes from who is actually in the org)
+  const posSel = document.getElementById('ry_pos');
+  if (posSel) {
+    const cur = posSel.value;
+    const poss = [...new Set(all.map(p => p.position).filter(Boolean))].sort();
+    posSel.innerHTML = '<option value="">All Positions</option>' + poss.map(x => `<option value="${esc2(x)}"${x === cur ? ' selected' : ''}>${esc2(x)}</option>`).join('');
+  }
+  const q = (document.getElementById('ry_search')?.value || '').trim().toLowerCase();
+  const fPos = document.getElementById('ry_pos')?.value || '';
+  const fLvl = document.getElementById('ry_level')?.value || '';
+  const pass = p => (!q || (p.name || '').toLowerCase().includes(q)) && (!fPos || p.position === fPos) && (!fLvl || (p.level || '') === fLvl);
+
+  const nMlb = all.filter(isRoyalsMlb).length;
+  const sub = document.getElementById('royalsSub');
+  if (sub) sub.textContent = all.length + ' players with the Royals · ' + nMlb + ' at MLB · ' + (all.length - nMlb) + ' in the system';
+  const hints = {
+    overall: 'Your org-wide ranking of everyone not at MLB. Type a rank number or drag ⠿ to move a player; anyone you haven\'t ranked yet sits at the bottom, best grade first.',
+    level:   'A separate ranking inside each level. Ranks restart at 1 in every level; the MLB group is the same order as the MLB tab.',
+    eta:     'Grouped by expected MLB year. Set a player\'s ETA right in the table; players within a year follow your ranking.',
+    mlb:     'The players at the MLB level, in your own order. Type a rank number or drag ⠿ to move a player.',
+  };
+  const hint = document.getElementById('ry_hint'); if (hint) hint.textContent = hints[_royalsView];
+  const autoBtn = document.getElementById('ry_auto'); if (autoBtn) autoBtn.style.display = _royalsView === 'eta' ? 'none' : '';
+
+  // ranks inside the full (unfiltered) lists, so a number always means the same thing
+  const rankOf = {};
+  ['overall', 'mlb'].forEach(k => royalsOrdered(k, all).forEach((p, i) => { rankOf[k + ':' + p.id] = i + 1; }));
+  const etaGroup = p => isRoyalsMlb(p) ? 'MLB' : (String(p.eta || '').trim() || 'none');
+
+  const rowHtml = (p, rank, key, canRank) => {
+    const il = getEffectiveInterest(p), ftp = getPlayerFTP(p);
+    const intColor = il === 'high' ? '#47c88a' : il === 'low' ? '#d94f3d' : '#e6b432';
+    const ilLabel = il === 'high' ? 'High' : il === 'low' ? 'Low' : 'Medium';
+    const age = p.birthdate ? calcAge(p.birthdate) : null;
+    const lastSeen = getPlayerLatestReportDate(p);
+    const rankCell = canRank
+      ? `<input class="ry-rank-input" type="number" min="1" value="${rank}" onclick="event.stopPropagation()" onchange="setRoyalsRank('${key}','${p.id}',this.value)">`
+      : `${rank}`;
+    const etaCell = isRoyalsMlb(p) ? '<span class="ry-eta-mlb">MLB</span>'
+      : `<select class="ry-eta" onchange="setPlayerEta('${p.id}', this.value)">${royalsEtaOptions(p.eta)}</select>`;
+    const dragAttrs = canRank ? ` draggable="true" ondragstart="royalsDragStart(event,'${p.id}','${key}')" ondragover="event.preventDefault()" ondrop="royalsDrop(event,'${key}',${rank})"` : '';
+    return `<tr class="rank-row rank-row-${il}" data-pid="${p.id}"${dragAttrs}>
+      ${canRank ? '<td class="rank-drag-handle" title="Drag to rank">⠿</td>' : ''}
+      <td class="rank-num">${rankCell}</td>
+      <td style="cursor:pointer;" onclick="goToRankPlayer('${p.id}')">
+        <div class="rank-name">${esc2(p.name)}${faBadgeHtml(p)}</div>
+        <div class="rank-name-sub">${lastSeen ? 'Last seen ' + esc2(fmtDate(lastSeen)) : 'No reports or follows yet'}</div>
+      </td>
+      <td><span class="rank-pos-badge">${esc2(p.position) || '—'}</span></td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:11px;">${esc2(p.level) || '—'}</td>
+      <td>${etaCell}</td>
+      <td class="center" style="font-family:'IBM Plex Mono',monospace;font-size:11px;">${age !== null ? age.toFixed(1) : '—'}</td>
+      <td class="rank-ftp ${gradeClass(ftp)}">${ftp || '—'}</td>
+      <td><div style="display:flex;align-items:center;gap:7px;"><div class="rank-int-dot" style="background:${intColor};"></div><span class="rank-int-label" style="color:${intColor};">${ilLabel}</span></div></td>
+    </tr>`;
+  };
+  const groupRow = (label, count, cols) => `<tr><td colspan="${cols}" style="padding:0;"><div class="rank-tier-header">
+      <div class="rank-tier-dot" style="background:#5ba4cf;"></div><span class="rank-tier-label" style="color:#5ba4cf;">${esc2(label)}</span>
+      <div class="rank-tier-line"></div><span class="rank-tier-count">${count} player${count !== 1 ? 's' : ''}</span></div></td></tr>`;
+  const table = (rows, canRank) => `<table class="rankings-table ry-table"><thead><tr>
+      ${canRank ? '<th class="rank-drag-th"></th>' : ''}
+      <th class="num" style="width:78px;">Rank</th><th>Player</th><th style="width:64px;">POS</th><th style="width:70px;">Level</th>
+      <th style="width:96px;">ETA</th><th class="center" style="width:56px;">Age</th><th class="center" style="width:64px;">Grade</th><th style="width:110px;">Grade Level</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+  const empty = msg => `<div class="rankings-empty"><div class="rankings-empty-hed">Nobody Here</div><div class="rankings-empty-sub">${msg}</div></div>`;
+
+  let html = '', shown = 0;
+  if (_royalsView === 'overall' || _royalsView === 'mlb') {
+    const key = _royalsView === 'mlb' ? 'mlb' : 'overall';
+    const list = royalsOrdered(key, all);
+    const rows = list.map((p, i) => ({ p, rank: i + 1 })).filter(x => pass(x.p));
+    shown = rows.length;
+    html = rows.length ? table(rows.map(x => rowHtml(x.p, x.rank, key, true)).join(''), true)
+      : empty(all.length ? 'No players match these filters.' : 'No players are with the Royals yet. A player shows here when their current org is Kansas City Royals.');
+  } else if (_royalsView === 'level') {
+    let rows = '';
+    royalsLevelsPresent(all).forEach(l => {
+      const key = l === 'MLB' ? 'mlb' : 'level:' + l;
+      const list = royalsOrdered(key, all).map((p, i) => ({ p, rank: i + 1 })).filter(x => pass(x.p));
+      if (!list.length) return;
+      shown += list.length;
+      rows += groupRow(l || 'No Level', list.length, 9) + list.map(x => rowHtml(x.p, x.rank, key, true)).join('');
+    });
+    html = rows ? table(rows, true) : empty('No players match these filters.');
+  } else {   // eta
+    const groups = {};
+    all.filter(pass).forEach(p => { (groups[etaGroup(p)] = groups[etaGroup(p)] || []).push(p); });
+    const keys = Object.keys(groups).sort((a, b) => (a === 'MLB' ? -1 : b === 'MLB' ? 1 : a === 'none' ? 1 : b === 'none' ? -1 : a.localeCompare(b)));
+    let rows = '';
+    keys.forEach(k => {
+      const list = groups[k].slice().sort((a, b) => {
+        const ra = rankOf[(isRoyalsMlb(a) ? 'mlb' : 'overall') + ':' + a.id] || 9999, rb = rankOf[(isRoyalsMlb(b) ? 'mlb' : 'overall') + ':' + b.id] || 9999;
+        return ra - rb;
+      });
+      shown += list.length;
+      rows += groupRow(k === 'MLB' ? 'In the Majors' : k === 'none' ? 'No ETA Set' : 'ETA ' + k, list.length, 8)
+        + list.map(p => rowHtml(p, rankOf[(isRoyalsMlb(p) ? 'mlb' : 'overall') + ':' + p.id], null, false)).join('');
+    });
+    html = rows ? table(rows, false) : empty('No players match these filters.');
+  }
+  feed.innerHTML = html;
+  const cnt = document.getElementById('ry_count'); if (cnt) cnt.textContent = shown + ' player' + (shown !== 1 ? 's' : '');
 }
 
 function toggleRankExpand(playerId) {
@@ -8258,7 +8873,7 @@ function buildAmateurBoard(players) {
       : '';
 
     const ofpBadge = ofpVal
-      ? '<span style="font-family:\'Bebas Neue\',sans-serif;font-size:20px;letter-spacing:1px;' + (() => { const n=+ofpVal; return 'color:' + gradeColorHex(n); })() + ';">' + ofpVal + '</span>'
+      ? '<span style="font-family:\'Bebas Neue\',sans-serif;font-size:20px;letter-spacing:1px;color:' + gradeColorHex(ofpVal) + ';">' + ofpVal + '</span>'
       : '';
 
     const _impact = getReportOrFollowImpact(p);
@@ -8362,18 +8977,75 @@ document.addEventListener('DOMContentLoaded', function() {
   if (scDate) scDate.value = new Date().toISOString().slice(0,10);
   renderPastGames();
 
-  // 2. Public build never auto-resumes a draft game — it always opens to Pro. Since
-  // this reads the same shared Supabase data as the private editing site, an
-  // in-progress game there could otherwise redirect a random visitor here straight
-  // into that live scorecard. Past (finished) games remain visible via Scorecard,
-  // browsed manually — just no auto-jump into anything unfinished.
-  switchTab('reports');
+  // 2. Restore any in-progress draft game's DATA in the background — but never
+  // auto-jump to the Scorecard tab for it. Always land on Pro. If a real
+  // in-progress game exists, it's pre-rendered and ready the moment Scorecard is
+  // clicked manually; a blank/abandoned draft gets quietly cleared either way.
+  const draft = loadDraftGame();
+  const draftHasContent = !!(draft && (
+    (draft.away && draft.away.trim()) ||
+    (draft.home && draft.home.trim()) ||
+    (draft.awayBatters && draft.awayBatters.length) ||
+    (draft.homeBatters && draft.homeBatters.length)
+  ));
+  if (draft && !draft.finished && !draftHasContent) {
+    // Blank draft sitting around from an abandoned start — clear it so it stops
+    // resurfacing every time the app loads.
+    localStorage.removeItem(DRAFT_KEY);
+    delete state.draft_game;
+  }
+  if (draft && !draft.finished && draftHasContent) {
+    activeGame = draft;
+    startAutoSave();
+    showActiveGame();
+    renderBatters('away');
+    renderBatters('home');
+    setTimeout(function() {
+      const teams = esc(draft.away || '?') + ' @ ' + esc(draft.home || '?');
+      let toast = document.getElementById('draftRestoredToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'draftRestoredToast';
+        toast.style.cssText = [
+          'position:fixed',
+          'bottom:18px',
+          'left:18px',
+          'background:rgba(91,164,207,0.15)',
+          'border:1px solid rgba(91,164,207,0.35)',
+          'border-radius:6px',
+          'padding:10px 16px',
+          'font-family:IBM Plex Mono,monospace',
+          'font-size:10px',
+          'letter-spacing:1px',
+          'color:var(--accent)',
+          'z-index:9999',
+          'transition:opacity 0.6s',
+          'opacity:0'
+        ].join(';');
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = '\u21BA GAME IN PROGRESS &nbsp;<span style="opacity:0.6">' + teams + ' \u2014 click Scorecard to resume</span>';
+      toast.style.opacity = '1';
+      setTimeout(function() { toast.style.opacity = '0'; }, 4000);
+    }, 400);
+  }
+  // Land back on whatever tab was open before the refresh, not always Pro.
+  // Falls back to Pro if nothing's stored yet, or the stored value isn't a real tab.
+  const _validTabs = ['reports','amateur','rankings','royals','gradescale','scorecard','checklist','about'];
+  let _lastTab = 'reports';
+  try {
+    const _stored = localStorage.getItem(LAST_TAB_KEY);
+    if (_stored && _validTabs.includes(_stored)) _lastTab = _stored;
+  } catch (e) {}
+  switchTab(_lastTab);
 
   // 3. Fetch latest from Supabase in background and refresh UI
   // loadFromSupabase must complete first — it populates state.draft_game which loadDraftGameFromCloud reads
   showSyncStatus('↓ Loading from cloud…', false);
   Promise.all([loadFromSupabase(), loadArticlesFromSupabase(), loadGradeScaleFromSupabase()]).then(function(results) {
     if (results[0]) {
+      migrateAmateurClass2026();   // one-time, after the cloud copy has been merged in
+      migrateStampEntryOrg();      // one-time: record each player's current team on their existing entries
       renderSidebar();
       renderDetail();
       updateCountBadge();
@@ -8394,22 +9066,43 @@ document.addEventListener('DOMContentLoaded', function() {
       renderAmateurReports();
       renderChecklist();
     }
-    // Public build never auto-resumes a draft game, even one that only became known
-    // after the cloud fetch completed — it always stays on Pro. Same reasoning as
-    // the synchronous check earlier: this reads the same shared Supabase data as
-    // the private editing site, and an in-progress game there shouldn't redirect a
-    // random visitor here into that live scorecard.
-    if (state.draft_game) delete state.draft_game;
+    // Now that state.draft_game is populated from cloud, check for a draft to restore
+    const cloudDraft = (state.draft_game && !isDraftStale(state.draft_game)) ? state.draft_game : null;
+    if (!cloudDraft && state.draft_game) delete state.draft_game; // purge stale draft, e.g. already-published
+    if (cloudDraft && !cloudDraft.finished && !activeGame) {
+      activeGame = cloudDraft;
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(cloudDraft)); } catch(e) {}
+      startAutoSave();
+      switchTab('scorecard');
+      showActiveGame();
+      renderBatters('away');
+      renderBatters('home');
+      setTimeout(function() {
+        const teams = esc(cloudDraft.away || '?') + ' @ ' + esc(cloudDraft.home || '?');
+        let toast = document.getElementById('draftRestoredToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'draftRestoredToast';
+          toast.style.cssText = [
+            'position:fixed','bottom:18px','left:18px',
+            'background:rgba(91,164,207,0.15)',
+            'border:1px solid rgba(91,164,207,0.35)',
+            'border-radius:6px','padding:10px 16px',
+            'font-family:IBM Plex Mono,monospace','font-size:10px',
+            'letter-spacing:1px','color:var(--accent)',
+            'z-index:9999','transition:opacity 0.6s','opacity:0'
+          ].join(';');
+          document.body.appendChild(toast);
+        }
+        toast.innerHTML = '\u2601 DRAFT LOADED FROM CLOUD \u00a0<span style="opacity:0.6">' + teams + '</span>';
+        toast.style.opacity = '1';
+        setTimeout(function() { toast.style.opacity = '0'; }, 3500);
+      }, 200);
+    }
     renderPastGames();
-
-    // Now that state is loaded, apply the live tab-visibility config from the
-    // private site (state.publicHiddenTabs) — this is what lets Jake toggle tabs
-    // on/off for the public site without redeploying anything.
-    applyPublicTabVisibility();
   }).catch(function() {
     showSyncStatus('⚠ Offline — using local data', true);
     renderPastGames();
-    applyPublicTabVisibility();
   });
 });
 
@@ -8499,6 +9192,7 @@ function abCat(result) {
 
 // ── Auto-save draft game to localStorage ─────────────────────────────────────
 const DRAFT_KEY = 'jake_scouting_draft_game';
+const LAST_TAB_KEY = 'jake_scouting_last_tab';
 
 // ── Pull all live DOM values into activeGame (call before any save) ───────────
 function flushDomToActiveGame() {
@@ -8554,6 +9248,37 @@ function _updateSaveBar(msg, color, detail) {
   if (det && detail) det.textContent = detail;
 }
 
+// ── Live-game save safety nets ─────────────────────────────────────────────────
+// Mid-game notes are the hardest data in this app to lose, since they can't be
+// recreated after the fact. Two extra layers on top of the normal save flow:
+
+// 1. The moment the tab/app is backgrounded (switching apps on a phone, locking
+// the screen, switching browser tabs) — force an immediate save + cloud push
+// right then, instead of waiting for the debounce timer, which mobile browsers
+// can throttle or pause entirely once backgrounded.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && activeGame && !VIEW_ONLY_MODE) {
+    saveDraftGame();
+    clearTimeout(_draftSyncTimer);
+    if (_cloudLoaded) {
+      _syncPending = true;
+      pushToSupabase().catch(() => {}); // best effort — nothing more we can do if this fails while backgrounded
+    }
+  }
+});
+
+// 2. Warn before an accidental refresh/close/navigation-away while a game is in
+// progress. This is a native browser prompt — it can't be skinned, but it gives
+// a chance to cancel instead of silently losing the tab.
+window.addEventListener('beforeunload', (e) => {
+  if (activeGame && !VIEW_ONLY_MODE) {
+    saveDraftGame(); // best-effort final local save — synchronous, so this part always completes
+    e.preventDefault();
+    e.returnValue = '';
+    return '';
+  }
+});
+
 function saveDraftGame() {
   if (VIEW_ONLY_MODE) return;
   if (!activeGame) {
@@ -8562,6 +9287,7 @@ function saveDraftGame() {
     localStorage.removeItem(DRAFT_KEY);
     if (state.draft_game) {
       delete state.draft_game;
+      _draftIntentionallyClearedAt = Date.now();
       if (_cloudLoaded) {
         persistLocalState();
       }
@@ -8595,13 +9321,20 @@ function saveDraftGame() {
     return;
   }
 
-  // Verify it actually round-trips
+  // Verify it actually round-trips — ABs and notes both, not just ABs
   try {
     const verify = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-    const verifyAbs = verify ? [...(verify.awayBatters||[]), ...(verify.homeBatters||[])].reduce((n,b) => n+(b.abs||[]).length, 0) : -1;
+    const verifyBatters = verify ? [...(verify.awayBatters||[]), ...(verify.homeBatters||[])] : [];
+    const verifyAbs = verify ? verifyBatters.reduce((n,b) => n+(b.abs||[]).length, 0) : -1;
+    const verifyNotes = verify ? verifyBatters.filter(b => (b.overallNote||'').trim()).length : -1;
     if (verifyAbs !== totalAbs) {
-      console.error('SAVE VERIFICATION MISMATCH — saved:', verifyAbs, 'expected:', totalAbs);
+      console.error('SAVE VERIFICATION MISMATCH (ABs) — saved:', verifyAbs, 'expected:', totalAbs);
       _updateSaveBar('⚠ SAVE MISMATCH — expected ' + totalAbs + ' ABs, got ' + verifyAbs, '#d94f3d');
+      return;
+    }
+    if (verifyNotes !== totalNotes) {
+      console.error('SAVE VERIFICATION MISMATCH (notes) — saved:', verifyNotes, 'expected:', totalNotes);
+      _updateSaveBar('⚠ SAVE MISMATCH — expected ' + totalNotes + ' notes, got ' + verifyNotes, '#d94f3d');
       return;
     }
   } catch(e) {
@@ -8627,7 +9360,10 @@ function saveDraftGame() {
       _updateSaveBar('\u26a0 LOCAL ONLY \u2014 cloud failed: ' + (e.message||'').slice(0,40), '#e6b432', detail);
     });
   }
-  _draftSyncTimer = setTimeout(_doPush, 1500);
+  // Short debounce (was 1500ms) — mid-game notes are the highest-stakes, hardest-to-
+  // recreate data in the app, so this pushes to the cloud almost immediately after
+  // each edit rather than waiting out a long pause in typing.
+  _draftSyncTimer = setTimeout(_doPush, 400);
 }
 
 // Debounced draft push timer
@@ -9015,9 +9751,10 @@ function renderBatters(side) {
         <button class="btn btn-ghost btn-sm" onclick="addPitchArsenal('${side}','${b.id}')" style="margin-bottom:14px;">+ Add Pitch</button>` : '';
 
     const entryCount = (b.entries||[]).filter(en => en.note || en.inning).length;
+    const _hasHitterNotes = !isPitcher && (b.overallNote||'').trim();
     const summaryArea = isPitcher
       ? `<span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text4);">${entryCount ? entryCount + ' entr' + (entryCount===1?'y':'ies') : 'No entries'}${b.overallNote ? ' · 📝' : ''}</span>`
-      : (abPills || `<span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text4);">No ABs</span>`);
+      : `<span style="display:flex;align-items:center;gap:6px;">${abPills || `<span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text4);">No ABs</span>`}${_hasHitterNotes ? '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:9px;color:var(--text4);" title="Has scouting notes">· 📝</span>' : ''}</span>`;
 
     return `<div class="batter-entry" id="batter_${b.id}" style="${isPitcher ? 'border-color:rgba(91,164,207,.2);' : ''}">
       <div class="batter-entry-header" onclick="toggleBatterExpand('${b.id}')">
@@ -9037,7 +9774,7 @@ function renderBatters(side) {
         ${buildScoutTagsHtml(side, b)}
         ${isPitcher ? `
         <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Pitcher Notes</div>
-        <textarea class="batter-overall-note" id="bn_${b.id}" placeholder="Velocity, stuff, command, mechanics, sequencing…" oninput="updateOverallNote('${side}','${b.id}',this.value);saveDraftGame();">${esc(b.overallNote)}</textarea>` : buildHitterToolNotesHtml(side, b)}
+        <textarea class="batter-overall-note" id="bn_${b.id}" placeholder="Velocity, stuff, command, mechanics, sequencing…" oninput="updateOverallNote('${side}','${b.id}',this.value);saveDraftGame();" onblur="saveDraftGame()">${esc(b.overallNote)}</textarea>` : buildHitterToolNotesHtml(side, b)}
         <div class="batter-actions-row">
           <button class="batter-remove-btn" onclick="removeBatter('${side}','${b.id}')">✕ Remove</button>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);">${isLinked ? 'Will attach to existing profile' : 'Will create new player profile'}</div>
@@ -9364,7 +10101,7 @@ function buildPitchArsenalCardHtml(side, batterId, p) {
             <input type="text" inputmode="decimal" class="pa-velo-input pa-velo-max-input" placeholder="Max" value="${esc(p.veloMax||'')}" oninput="updatePitchArsenal('${side}','${batterId}','${p.id}','veloMax',this.value)">
           </div>
         </div>
-        <textarea class="pa-notes-textarea" placeholder="Quality of stuff, command, usage…" oninput="updatePitchArsenal('${side}','${batterId}','${p.id}','notes',this.value)">${esc(p.notes||'')}</textarea>
+        <textarea class="pa-notes-textarea" placeholder="Quality of stuff, command, usage…" oninput="updatePitchArsenal('${side}','${batterId}','${p.id}','notes',this.value)" onblur="saveDraftGame()">${esc(p.notes||'')}</textarea>
       </div>
     </div>
   </div>`;
@@ -9477,7 +10214,11 @@ function parseToolNotes(text) {
   const result = {};
   TOOL_NOTE_SECTIONS.forEach(([k]) => result[k] = '');
   if (!text) return result;
-  const tagRe = /\[(HIT|POWER|RUN|FIELD|ARM|OTHER)\]\n?/g;
+  // Matches both the correct key-based tags (e.g. [RUN]) and the legacy broken
+  // tag a past bug generated ([BASERUNNING], from the display label instead of
+  // the key) so already-saved notes heal automatically instead of staying
+  // corrupted the next time they're opened.
+  const tagRe = /\[(HIT|POWER|RUN|BASERUNNING|FIELD|ARM|OTHER)\]\n?/g;
   const matches = [...text.matchAll(tagRe)];
   if (matches.length === 0) {
     // Legacy freeform note with no section tags — surface it under Other so nothing is lost
@@ -9485,7 +10226,8 @@ function parseToolNotes(text) {
     return result;
   }
   for (let i = 0; i < matches.length; i++) {
-    const key = matches[i][1].toLowerCase();
+    let key = matches[i][1].toLowerCase();
+    if (key === 'baserunning') key = 'run'; // normalize the legacy tag to the real key
     const start = matches[i].index + matches[i][0].length;
     const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
     result[key] = text.slice(start, end).replace(/\n+$/, '').trim();
@@ -9496,7 +10238,7 @@ function parseToolNotes(text) {
 function buildToolNotesText(sections) {
   return TOOL_NOTE_SECTIONS
     .filter(([k]) => (sections[k] || '').trim())
-    .map(([k, label]) => `[${label.toUpperCase()}]\n${sections[k].trim()}`)
+    .map(([k]) => `[${k.toUpperCase()}]\n${sections[k].trim()}`)
     .join('\n\n');
 }
 
@@ -9505,7 +10247,7 @@ function buildHitterToolNotesHtml(side, b) {
   const rows = TOOL_NOTE_SECTIONS.map(([key, label]) => `
     <div class="tool-note-group">
       <span class="tool-note-label">${esc(label)}</span>
-      <textarea class="tool-note-textarea${key === 'other' ? ' tool-note-textarea-small' : ''}" id="tn_${b.id}_${key}" placeholder="${esc(label)} notes…" oninput="updateToolNote('${side}','${b.id}','${key}',this.value)">${esc(sections[key] || '')}</textarea>
+      <textarea class="tool-note-textarea${key === 'other' ? ' tool-note-textarea-small' : ''}" id="tn_${b.id}_${key}" placeholder="${esc(label)} notes…" oninput="updateToolNote('${side}','${b.id}','${key}',this.value)" onblur="saveDraftGame()">${esc(sections[key] || '')}</textarea>
     </div>`).join('');
   return `
         <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Scouting Notes</div>
@@ -9532,7 +10274,7 @@ function formatToolNotesDisplay(text) {
 
 function toolNotesPreviewText(text) {
   if (!text) return '';
-  return text.replace(/\[(HIT|POWER|RUN|FIELD|ARM|OTHER)\]\n?/g, '').replace(/\n+/g, ' ').trim();
+  return text.replace(/\[(HIT|POWER|RUN|BASERUNNING|FIELD|ARM|OTHER)\]\n?/g, '').replace(/\n+/g, ' ').trim();
 }
 
 function updateOverallNote(side, batterId, value) {
@@ -9580,7 +10322,7 @@ function finishGame() {
       position: batter.position || '',
       date: activeGame.date,
       gameId: activeGame.id,
-      org: batter.side === 'away' ? (activeGame.away||'') : (activeGame.home||''),
+      org: matchMlbOrg(batter.side === 'away' ? activeGame.away : activeGame.home),
       awayTeam: activeGame.away,
       homeTeam: activeGame.home,
       venue: activeGame.venue,
@@ -9595,12 +10337,14 @@ function finishGame() {
     };
     if (batter.playerId && state.players.find(p => p.id === batter.playerId)) {
       const p = state.players.find(p => p.id === batter.playerId);
+      if (!follow.org) follow.org = getPlayerCurrentOrg(p);   // affiliate / unrecognised team name: keep the org they were already with
       if (!p.follows) p.follows = [];
       p.follows.unshift(follow);
     } else if (!batter.playerId) {
+      if (!follow.org) follow.org = (batter.side === 'away' ? activeGame.away : activeGame.home) || '';
       const newPlayer = {
         id: uid(), name: batter.name, position: batter.position || '',
-        org: batter.side === 'away' ? (activeGame.away||'') : (activeGame.home||''),
+        org: follow.org,
         level: activeGame.level||'', bats:'', throws:'', birthdate:'', height:'', weight:'', hometown:'',
         signingType:'none', updatedAt: new Date().toISOString(), reports:[], follows:[follow]
       };
@@ -9614,7 +10358,15 @@ function finishGame() {
   activeGame.awayBatters = allBatters.filter(b => b.side === 'away');
   activeGame.homeBatters  = allBatters.filter(b => b.side === 'home');
   if (!state.games) state.games = [];
-  state.games.unshift(activeGame);
+  // Upsert by id — if a record with this id somehow already exists (a retry after
+  // a network hiccup, a double-submit that slipped past the in-progress guard),
+  // replace it in place instead of blindly adding a second copy of the same game.
+  const _existingGameIdx = state.games.findIndex(g => g.id === activeGame.id);
+  if (_existingGameIdx !== -1) {
+    state.games[_existingGameIdx] = activeGame;
+  } else {
+    state.games.unshift(activeGame);
+  }
 
   // Step 4: atomically clear draft + save state in a single localStorage write
   stopAutoSave();
@@ -9626,6 +10378,7 @@ function finishGame() {
   _syncPending = false;
   localStorage.removeItem(DRAFT_KEY);
   delete state.draft_game;
+  _draftIntentionallyClearedAt = Date.now();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     console.log('[GAME PUBLISHED]', activeGame.away, '@', activeGame.home, '— batters:', allBatters.length, '— total ABs:', allBatters.reduce((n,b)=>n+(b.abs||[]).length,0));
@@ -10039,12 +10792,14 @@ function confirmDeleteGame(gameId) {
   // silently delete all of them. Remove only the single specific record the
   // user clicked on, by array index, and flag the collision so it can be fixed.
   let removedGames = [];
+  let isDuplicateCollision = false;
   if (matches.length > 1) {
-    console.warn('[DELETE GAME] Found', matches.length, 'records sharing id', gameId, '— removing only one.');
+    isDuplicateCollision = true;
+    console.warn('[DELETE GAME] Found', matches.length, 'records sharing id', gameId, '— removing only one, skipping follow cascade.');
     const idx = games.findIndex(g => g.id === gameId);
     if (idx !== -1) removedGames = games.splice(idx, 1);
     state.games = games;
-    alert('Heads up: ' + matches.length + ' game records shared this id — only deleted one of them. The rest still appear in your list; please check for remaining duplicates.');
+    alert('Heads up: ' + matches.length + ' game records shared this id — removed one of them, but left every player note/follow tied to this game untouched, since there\'s no reliable way to tell which duplicate they belonged to. Please check the remaining record(s) for this game and clean up manually if needed.');
   } else {
     removedGames = games.filter(g => g.id === gameId);
     state.games = games.filter(g => g.id !== gameId);
@@ -10055,13 +10810,15 @@ function confirmDeleteGame(gameId) {
   // This protects against any sync/duplicate edge case still out there —
   // a bad delete is recoverable instead of permanent.
   const removedFollows = [];
-  (state.players || []).forEach(p => {
-    if (p.follows) {
-      p.follows.forEach(f => {
-        if (f.gameId === gameId) removedFollows.push({ playerId: p.id, follow: f });
-      });
-    }
-  });
+  if (!isDuplicateCollision) {
+    (state.players || []).forEach(p => {
+      if (p.follows) {
+        p.follows.forEach(f => {
+          if (f.gameId === gameId) removedFollows.push({ playerId: p.id, follow: f });
+        });
+      }
+    });
+  }
 
   if (!state._trash) state._trash = [];
   state._trash.unshift({
@@ -10073,12 +10830,17 @@ function confirmDeleteGame(gameId) {
   state._trash = state._trash.slice(0, 8); // cap trash size (kept small to avoid bloating localStorage)
 
 
-  // Cascade: remove all follows linked to this gameId from every player
-  (state.players || []).forEach(p => {
-    if (p.follows) {
-      p.follows = p.follows.filter(f => f.gameId !== gameId);
-    }
-  });
+  // Cascade: remove all follows linked to this gameId from every player — but
+  // ONLY when we're confident this gameId maps to exactly one game record. If
+  // duplicates were found above, every follow with this gameId is left alone.
+  if (!isDuplicateCollision) {
+    (state.players || []).forEach(p => {
+      if (p.follows) {
+        p.follows.filter(f => f.gameId === gameId).forEach(f => markDeleted('follows', f.id));
+        p.follows = p.follows.filter(f => f.gameId !== gameId);
+      }
+    });
+  }
 
   saveState();
   renderPastGames();
@@ -10131,6 +10893,11 @@ function restoreFromTrash(trashId) {
       if (!p.follows.some(f => f.id === follow.id)) p.follows.unshift(follow);
     }
   });
+
+  // Un-tombstone the restored follows, same reasoning as games above
+  if (state._deletedIds?.follows) {
+    state._deletedIds.follows = state._deletedIds.follows.filter(id => !entry.follows.some(({follow}) => follow.id === id));
+  }
 
   state._trash = (state._trash || []).filter(t => t.id !== trashId);
   saveState();
@@ -10250,6 +11017,7 @@ renderDetail = function() {
         </div>
       </div>
       <div class="follow-card-body">
+        ${f.org ? `<div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);">Org</span>${orgAtTimeChip(f.org, p)}</div>` : ''}
         ${(f.followLevel || f.futureGrade) ? `
           <div style="display:flex;gap:10px;margin-bottom:10px;">
             ${f.followLevel ? `<div style="display:flex;flex-direction:column;align-items:center;background:var(--fainter);border:1px solid var(--border);border-radius:6px;padding:6px 14px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:2px;">Level</span><span style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--ink);line-height:1;">${esc(f.followLevel)}</span></div>` : ''}
@@ -10289,6 +11057,7 @@ function deleteFollow(playerId, followId) {
   const p = state.players.find(x => x.id === playerId);
   if (!p) return;
   p.follows = (p.follows || []).filter(f => f.id !== followId);
+  markDeleted('follows', followId);
   saveState();
   renderDetail();
 }
@@ -10390,6 +11159,10 @@ function openEditFollowModal(playerId, followId) {
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Side Note</div>
           <textarea class="form-input" id="fe_overallNote" placeholder="Additional observations, context, or follow-up notes…" style="resize:vertical;min-height:80px;">${esc(f.overallNote||'')}</textarea>
         </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Org at Time of Follow</div>
+          <select class="form-select" id="fe_org" style="width:100%;">${orgOptionsHtml(f.org || getPlayerCurrentOrg(p))}</select>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div>
             <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Level at Time of Follow</div>
@@ -10477,6 +11250,10 @@ function openAddFollowModal(playerId) {
         <div>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Side Note</div>
           <textarea class="form-input" id="af_overallNote" placeholder="Additional observations, context, or follow-up notes…" style="resize:vertical;min-height:80px;"></textarea>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Org at Time of Follow</div>
+          <select class="form-select" id="af_org" style="width:100%;">${orgOptionsHtml(getPlayerCurrentOrg(state.players.find(x => x.id === playerId) || {}))}</select>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div>
@@ -10605,12 +11382,12 @@ function exportReportPDF(playerId, reportId) {
   function gradeColor(v) {
     const n = +v;
     if (!n) return '#999';
-    if (n <= 30) return '#a52d21';
-    if (n <= 35) return '#b8543d';
-    if (n <= 40) return '#c47a64';
-    if (n <= 50) return '#555';
-    if (n <= 55) return '#7ba045';
-    return '#227044';
+    if (n <= 30) return '#a52d21';  // very red
+    if (n <= 35) return '#b8543d';  // red — between the 30 and 40 shades
+    if (n <= 40) return '#c47a64';  // lighter red
+    if (n <= 50) return '#555';     // 45 & 50 — uncolored / neutral
+    if (n <= 55) return '#7ba045';  // light green
+    return '#227044';               // 60+ — very green
   }
 
   // Parse report text sections into a map keyed by section name
@@ -10797,8 +11574,8 @@ function exportReportPDF(playerId, reportId) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#fff; color:#111; font-family:'Barlow',sans-serif; font-size:11px; }
-  @page { size: letter; margin: 0.5in 0.6in; }
+  body { background:#fff; color:#111; font-family:'Barlow',sans-serif; font-size:11px; padding: 0.4in 0.5in; }
+  @page { size: letter; margin: 0.75in 0.85in; }
   @media print { body { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 
   .header { border-bottom: 3px solid #111; padding-bottom: 8px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:flex-end; }
@@ -10844,6 +11621,7 @@ function exportReportPDF(playerId, reportId) {
     <div class="report-date">${dateStr}</div>
     ${r.location ? `<div class="report-meta">${esc(r.location)}</div>` : ''}
     ${r.reportLevel ? `<div class="report-meta" style="color:#5ba4cf;">${esc(r.reportLevel)}</div>` : ''}
+    ${r.org ? `<div class="report-meta">${esc(r.org)}</div>` : ''}
   </div>
 </div>
 
@@ -10898,6 +11676,7 @@ function saveNewFollow(playerId) {
     impactStatement: document.getElementById('af_impactStatement')?.value || '',
     overallNote:  document.getElementById('af_overallNote')?.value || '',
     followLevel:  document.getElementById('af_followLevel')?.value  || '',
+    org:          document.getElementById('af_org')?.value || getPlayerCurrentOrg(p),
     futureGrade:  document.getElementById('af_futureGrade')?.value  || '',
     seenAs:       document.getElementById('af_followProspectBtn')?.classList.contains('active') ? 'prospect'
                 : document.getElementById('af_followBigLeaguerBtn')?.classList.contains('active') ? 'bigLeaguer' : '',
@@ -11014,6 +11793,7 @@ function saveFollowEdit(playerId, followId) {
     impactStatement: fe_impactStatement.value,
     overallNote:  fe_overallNote.value,
     followLevel:  document.getElementById('fe_followLevel')?.value  || '',
+    org:          document.getElementById('fe_org') ? document.getElementById('fe_org').value : existing.org,
     futureGrade:  document.getElementById('fe_futureGrade')?.value || '',
     seenAs:       document.getElementById('fe_followProspectBtn')?.classList.contains('active') ? 'prospect'
                 : document.getElementById('fe_followBigLeaguerBtn')?.classList.contains('active') ? 'bigLeaguer' : '',
