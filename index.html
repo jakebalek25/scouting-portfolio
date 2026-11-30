@@ -1690,6 +1690,11 @@ input.vo-locked,textarea.vo-locked{cursor:default;}
 .ry-eta-mlb { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#47c88a; letter-spacing:1px; }
 .ry-scroll { overflow-x:auto; }
 .ry-table { min-width:780px; }
+.ry-chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.ry-chip { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:var(--card); color:var(--text3); cursor:pointer; }
+.ry-chip:hover { color:var(--text); border-color:var(--border-lit); }
+.ry-chip.on { background:var(--accent); border-color:var(--accent); color:#09090b; font-weight:700; }
+.ry-chip .n { opacity:.65; margin-left:5px; font-size:10px; }
 .ry-hint { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.5px; color:var(--text3); margin:10px 0 14px; line-height:1.6; }
 .rk-fa-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:100%; padding-top:12px; margin-top:2px; border-top:1px solid var(--border); }
 @media (max-width:800px) {
@@ -2423,13 +2428,18 @@ tr.rank-row.rk-drag-below td { box-shadow:inset 0 -2px 0 var(--accent); }
   <div class="rankings-controls">
     <input id="ry_search" type="text" placeholder="Search players…" oninput="renderRoyals()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;cursor:text;min-width:170px;">
     <select id="ry_pos" onchange="renderRoyals()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;"><option value="">All Positions</option></select>
-    <select id="ry_level" onchange="renderRoyals()" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
-      <option value="">All Levels</option>
-      <option>MLB</option><option>AAA</option><option>AA</option><option>A+</option><option>A</option><option>Low A</option><option>Rookie</option><option>DSL</option><option>Int'l</option>
+    <select id="ry_sort" onchange="renderRoyals()" title="How to order the list" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);padding:5px 10px;outline:none;cursor:pointer;">
+      <option value="rank">Sort: My Ranking</option>
+      <option value="level">Sort: Level (highest first)</option>
+      <option value="level_low">Sort: Level (lowest first)</option>
+      <option value="grade">Sort: Grade</option>
+      <option value="eta">Sort: ETA (soonest)</option>
+      <option value="age">Sort: Age (youngest)</option>
     </select>
     <button id="ry_auto" class="rankings-sort-btn" onclick="autoRankRoyals()" title="Re-rank this view by grade, then grade level">↺ Auto-rank by grade</button>
     <span id="ry_count" style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--text3);margin-left:auto;flex-shrink:0;"></span>
   </div>
+  <div class="ry-chips" id="ry_level_chips"></div>
   <div class="ry-hint" id="ry_hint"></div>
 
   <div class="ry-scroll"><div id="royalsFeed"></div></div>
@@ -8586,6 +8596,18 @@ function royalsLevelsPresent(all) {
   const other = [...present].filter(l => l && !ROYALS_LEVELS.includes(l)).sort();
   return [...known, ...other, ...(present.has('') ? [''] : [])];
 }
+// Level filter: toggle any combination of levels. Empty = all levels.
+const _royalsLevels = new Set();
+function toggleRoyalsLevel(l) {
+  if (l === '__all') _royalsLevels.clear();
+  else if (_royalsLevels.has(l)) _royalsLevels.delete(l);
+  else _royalsLevels.add(l);
+  renderRoyals();
+}
+function royalsLevelIdx(p) {
+  const i = ROYALS_LEVELS.indexOf(p.level || '');
+  return i === -1 ? 99 : i;     // unknown / blank levels sort last
+}
 function setRoyalsView(v) {
   _royalsView = v;
   ['overall', 'level', 'eta', 'mlb'].forEach(x => document.getElementById('ry_view_' + x)?.classList.toggle('active', x === v));
@@ -8619,8 +8641,8 @@ function renderRoyals() {
   }
   const q = (document.getElementById('ry_search')?.value || '').trim().toLowerCase();
   const fPos = document.getElementById('ry_pos')?.value || '';
-  const fLvl = document.getElementById('ry_level')?.value || '';
-  const pass = p => (!q || (p.name || '').toLowerCase().includes(q)) && (!fPos || p.position === fPos) && (!fLvl || (p.level || '') === fLvl);
+  const sortBy = document.getElementById('ry_sort')?.value || 'rank';
+  const pass = p => (!q || (p.name || '').toLowerCase().includes(q)) && (!fPos || p.position === fPos) && (!_royalsLevels.size || _royalsLevels.has(p.level || ''));
 
   const nMlb = all.filter(isRoyalsMlb).length;
   const sub = document.getElementById('royalsSub');
@@ -8631,7 +8653,21 @@ function renderRoyals() {
     eta:     'Grouped by expected MLB year. Set a player\'s ETA right in the table; players within a year follow your ranking.',
     mlb:     'The players at the MLB level, in your own order. Type a rank number or drag ⠿ to move a player.',
   };
-  const hint = document.getElementById('ry_hint'); if (hint) hint.textContent = hints[_royalsView];
+  const sortable = _royalsView === 'overall' || _royalsView === 'mlb';
+  const sortSel = document.getElementById('ry_sort'); if (sortSel) sortSel.style.display = sortable ? '' : 'none';
+  const dragOk = sortable ? sortBy === 'rank' : _royalsView === 'level';   // dragging only makes sense in your own order
+  const sortNote = sortable && sortBy !== 'rank' ? ' Sorted by ' + (sortSel.options[sortSel.selectedIndex].textContent.replace('Sort: ', '').toLowerCase()) + ': switch Sort back to My Ranking to drag players. Rank numbers still show each player\'s place in your own ranking, and typing one still moves them.' : '';
+  const hint = document.getElementById('ry_hint'); if (hint) hint.textContent = hints[_royalsView] + sortNote;
+  // level chips: one per level that has players (MLB view only has MLB, so no chips there)
+  const chipBox = document.getElementById('ry_level_chips');
+  if (chipBox) {
+    const lv = royalsLevelsPresent(all).filter(l => l !== '' && !(_royalsView === 'overall' && l === 'MLB'));   // MLB players aren't in the Prospects list
+    [..._royalsLevels].forEach(l => { if (!lv.includes(l)) _royalsLevels.delete(l); });   // a level nobody is at any more can't stay selected
+    const counts = {}; all.forEach(p => { counts[p.level || ''] = (counts[p.level || ''] || 0) + 1; });
+    chipBox.style.display = _royalsView === 'mlb' || !lv.length ? 'none' : 'flex';
+    chipBox.innerHTML = '<button type="button" class="ry-chip' + (_royalsLevels.size ? '' : ' on') + '" onclick="toggleRoyalsLevel(\'__all\')">All Levels</button>' +
+      lv.map(l => `<button type="button" class="ry-chip${_royalsLevels.has(l) ? ' on' : ''}" data-l="${esc2(l)}" onclick="toggleRoyalsLevel(this.dataset.l)">${esc2(l)}<span class="n">${counts[l]}</span></button>`).join('');
+  }
   const autoBtn = document.getElementById('ry_auto'); if (autoBtn) autoBtn.style.display = _royalsView === 'eta' ? 'none' : '';
 
   // ranks inside the full (unfiltered) lists, so a number always means the same thing
@@ -8639,7 +8675,8 @@ function renderRoyals() {
   ['overall', 'mlb'].forEach(k => royalsOrdered(k, all).forEach((p, i) => { rankOf[k + ':' + p.id] = i + 1; }));
   const etaGroup = p => isRoyalsMlb(p) ? 'MLB' : (String(p.eta || '').trim() || 'none');
 
-  const rowHtml = (p, rank, key, canRank) => {
+  const rowHtml = (p, rank, key, canRank, drag) => {
+    if (drag === undefined) drag = canRank;
     const il = getEffectiveInterest(p), ftp = getPlayerFTP(p);
     const intColor = il === 'high' ? '#47c88a' : il === 'low' ? '#d94f3d' : '#e6b432';
     const ilLabel = il === 'high' ? 'High' : il === 'low' ? 'Low' : 'Medium';
@@ -8650,9 +8687,9 @@ function renderRoyals() {
       : `${rank}`;
     const etaCell = isRoyalsMlb(p) ? '<span class="ry-eta-mlb">MLB</span>'
       : `<select class="ry-eta" onchange="setPlayerEta('${p.id}', this.value)">${royalsEtaOptions(p.eta)}</select>`;
-    const dragAttrs = canRank ? ` draggable="true" ondragstart="royalsDragStart(event,'${p.id}','${key}')" ondragover="event.preventDefault()" ondrop="royalsDrop(event,'${key}',${rank})"` : '';
+    const dragAttrs = drag ? ` draggable="true" ondragstart="royalsDragStart(event,'${p.id}','${key}')" ondragover="event.preventDefault()" ondrop="royalsDrop(event,'${key}',${rank})"` : '';
     return `<tr class="rank-row rank-row-${il}" data-pid="${p.id}"${dragAttrs}>
-      ${canRank ? '<td class="rank-drag-handle" title="Drag to rank">⠿</td>' : ''}
+      ${drag ? '<td class="rank-drag-handle" title="Drag to rank">⠿</td>' : ''}
       <td class="rank-num">${rankCell}</td>
       <td style="cursor:pointer;" onclick="goToRankPlayer('${p.id}')">
         <div class="rank-name">${esc2(p.name)}${faBadgeHtml(p)}</div>
@@ -8669,8 +8706,8 @@ function renderRoyals() {
   const groupRow = (label, count, cols) => `<tr><td colspan="${cols}" style="padding:0;"><div class="rank-tier-header">
       <div class="rank-tier-dot" style="background:#5ba4cf;"></div><span class="rank-tier-label" style="color:#5ba4cf;">${esc2(label)}</span>
       <div class="rank-tier-line"></div><span class="rank-tier-count">${count} player${count !== 1 ? 's' : ''}</span></div></td></tr>`;
-  const table = (rows, canRank) => `<table class="rankings-table ry-table"><thead><tr>
-      ${canRank ? '<th class="rank-drag-th"></th>' : ''}
+  const table = (rows, drag) => `<table class="rankings-table ry-table"><thead><tr>
+      ${drag ? '<th class="rank-drag-th"></th>' : ''}
       <th class="num" style="width:78px;">Rank</th><th>Player</th><th style="width:64px;">POS</th><th style="width:70px;">Level</th>
       <th style="width:96px;">ETA</th><th class="center" style="width:56px;">Age</th><th class="center" style="width:64px;">Grade</th><th style="width:110px;">Grade Level</th>
     </tr></thead><tbody>${rows}</tbody></table>`;
@@ -8680,9 +8717,22 @@ function renderRoyals() {
   if (_royalsView === 'overall' || _royalsView === 'mlb') {
     const key = _royalsView === 'mlb' ? 'mlb' : 'overall';
     const list = royalsOrdered(key, all);
-    const rows = list.map((p, i) => ({ p, rank: i + 1 })).filter(x => pass(x.p));
+    let rows = list.map((p, i) => ({ p, rank: i + 1 })).filter(x => pass(x.p));   // rank = place in your own list, always
+    if (sortBy !== 'rank') {
+      const etaVal = p => { const n = parseInt(p.eta, 10); return isRoyalsMlb(p) ? 0 : (isNaN(n) ? 9999 : n); };
+      const ageVal = p => { const a = p.birthdate ? calcAge(p.birthdate) : null; return a === null ? 999 : a; };
+      const cmp = {
+        level:     (a, b) => royalsLevelIdx(a.p) - royalsLevelIdx(b.p),
+        level_low: (a, b) => royalsLevelIdx(b.p) - royalsLevelIdx(a.p),
+        grade:     (a, b) => getPlayerFTP(b.p) - getPlayerFTP(a.p),
+        eta:       (a, b) => etaVal(a.p) - etaVal(b.p),
+        age:       (a, b) => ageVal(a.p) - ageVal(b.p),
+      }[sortBy];
+      // ties always fall back to your own ranking, so the order inside a level is the order you set
+      rows = rows.slice().sort((a, b) => (cmp ? cmp(a, b) : 0) || a.rank - b.rank);
+    }
     shown = rows.length;
-    html = rows.length ? table(rows.map(x => rowHtml(x.p, x.rank, key, true)).join(''), true)
+    html = rows.length ? table(rows.map(x => rowHtml(x.p, x.rank, key, true, dragOk)).join(''), dragOk)
       : empty(all.length ? 'No players match these filters.' : 'No players are with the Royals yet. A player shows here when their current org is Kansas City Royals.');
   } else if (_royalsView === 'level') {
     let rows = '';
@@ -8691,7 +8741,7 @@ function renderRoyals() {
       const list = royalsOrdered(key, all).map((p, i) => ({ p, rank: i + 1 })).filter(x => pass(x.p));
       if (!list.length) return;
       shown += list.length;
-      rows += groupRow(l || 'No Level', list.length, 9) + list.map(x => rowHtml(x.p, x.rank, key, true)).join('');
+      rows += groupRow(l || 'No Level', list.length, 9) + list.map(x => rowHtml(x.p, x.rank, key, true, true)).join('');
     });
     html = rows ? table(rows, true) : empty('No players match these filters.');
   } else {   // eta
